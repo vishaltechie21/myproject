@@ -20,7 +20,7 @@ export const siteConfig = {
   product: "Vishray ERP",
   url: "https://vishray.me",
   description:
-    "Vishray ERP is business software with five modules: Real Estate CRM, HRMS & Payroll, Hospital, Factory and Accounts. Vishray Technologies also builds websites and mobile apps.",
+    "Vishray ERP is business software with five modules: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Vishray Technologies also builds websites and mobile apps.",
   contact: {
     email: "vishraytechnology@gmail.com",
     phone: "+91 97609 10521",

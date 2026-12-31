@@ -16,7 +16,7 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="We make software for everyday business work" lead={`${siteConfig.name} makes ${siteConfig.product}, one system with modules for sales, staff, hospitals, factories and accounts. We also build websites and mobile apps.`} />
+      <PageHeader title="We make software for everyday business work" lead={`${siteConfig.name} makes ${siteConfig.product}, one system with modules for hospitals, staff, factories, sales and accounts. We also build websites and mobile apps.`} />
       <section className="wrap grid gap-12 py-16 lg:grid-cols-[1fr_1.4fr] lg:items-center lg:py-20">
         <div>
           <h2 className="h-section">Why we built it</h2>

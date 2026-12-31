@@ -5,13 +5,13 @@ import Screen from "@/components/Screen";
 import { productHref, products } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("By type of business", "Which Vishray ERP modules suit builders, hospitals, factories and offices.", "/solutions");
+export const metadata = pageMeta("By type of business", "Which Vishray ERP modules suit hospitals, offices, factories and builders.", "/solutions");
 
 const businesses = [
-  { title: "Builders and property dealers", text: "Collect leads from ads and portals, follow up by call and WhatsApp, and see which unit is free in every tower. Post bookings and brokerage to Accounts, with the RERA 70/30 escrow shown separately.", modules: ["crm", "accounts", "hrms"], screen: "crm-units" },
   { title: "Hospitals and clinics", text: "One patient record from the front desk to the final bill: appointments, OPD queue, beds, lab, pharmacy and dues.", modules: ["hospital", "accounts", "hrms"], screen: "hospital-dashboard" },
-  { title: "Factories", text: "For footwear, garments, furniture and electronics. Know your material stock, see each work order stage by stage, bill with GST at dispatch, and pay wages from the work done.", modules: ["factory", "hrms"], screen: "factory-dashboard" },
   { title: "Offices with a growing team", text: "Attendance, leave, salary, payslips and company assets, with a login for every employee. Add Accounts for vouchers, invoices and the final reports.", modules: ["hrms", "accounts"], screen: "hrms-attendance" },
+  { title: "Factories", text: "For footwear, garments, furniture and electronics. Know your material stock, see each work order stage by stage, bill with GST at dispatch, and pay wages from the work done.", modules: ["factory", "hrms"], screen: "factory-dashboard" },
+  { title: "Builders and property dealers", text: "Collect leads from ads and portals, follow up by call and WhatsApp, and see which unit is free in every tower. Post bookings and brokerage to Accounts, with the RERA 70/30 escrow shown separately.", modules: ["crm", "accounts", "hrms"], screen: "crm-units" },
 ];
 
 export default function SolutionsPage() {

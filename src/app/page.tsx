@@ -10,13 +10,13 @@ import Screen from "@/components/Screen";
 import { productHref, products } from "@/lib/products";
 import { overviewVideo, pageMeta, siteConfig } from "@/lib/site";
 
-const title = "Vishray ERP: CRM, HRMS, Hospital, Factory and Accounts software";
+const title = "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software";
 export const metadata = { ...pageMeta(title, siteConfig.description, ""), title: { absolute: title } };
 
 const postings = [
-  { from: "CRM", text: "A booking, a brokerage bill or a refund", href: "/products/crm" },
-  { from: "HRMS", text: "The monthly salary run, PF, ESI and staff advances", href: "/products/hrms" },
   { from: "Hospital", text: "The day's collection, insurance claims and doctor payouts", href: "/products/hospital" },
+  { from: "HRMS", text: "The monthly salary run, PF, ESI and staff advances", href: "/products/hrms" },
+  { from: "CRM", text: "A booking, a brokerage bill or a refund", href: "/products/crm" },
 ];
 
 const steps = [
@@ -26,11 +26,11 @@ const steps = [
 ];
 
 const faqs: FaqItem[] = [
-  { question: "Can I take only one module?", answer: "Yes. Each module works on its own. If you add Accounts later, it can take entries from CRM, HRMS and Hospital." },
+  { question: "Can I take only one module?", answer: "Yes. Each module works on its own. If you add Accounts later, it can take entries from Hospital, HRMS and CRM." },
   { question: "Do I have to install anything?", answer: "No. Vishray ERP opens in a web browser, on a computer or a phone." },
   { question: "Can I control what each person sees?", answer: "Yes. Every staff member has a login, and you choose which screens and actions that person gets." },
   { question: "Can I bring in the lists I already have?", answer: "Leads can be imported into the CRM, and factory materials can be imported from Excel. Ask us about other lists on the demo call." },
-  { question: "What does it cost?", answer: <>Real Estate CRM starts at ₹1,499 a month. For the other modules we give a quote. <Link href="/pricing" className="link">See pricing</Link></> },
+  { question: "What does it cost?", answer: <>Hospital, HRMS, Factory and Accounts are priced by quote. Real Estate CRM starts at ₹1,499 a month. <Link href="/pricing" className="link">See pricing</Link></> },
 ];
 
 export default function Home() {
@@ -67,7 +67,7 @@ export default function Home() {
         <div className="wrap pb-16 pt-14 sm:pt-20 lg:pb-20">
           <h1 className="h-page max-w-4xl">Run your whole business on one system</h1>
           <p className="lead mt-5 max-w-2xl">
-            Vishray ERP has a module for each part of the work: sales, staff, hospital, factory and accounts. Start with one and add the rest when you need them.
+            Vishray ERP has a module for each part of the work: hospital, staff, factory, sales and accounts. Start with one and add the rest when you need them.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <DemoButton />
