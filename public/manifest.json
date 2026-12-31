@@ -1,7 +1,7 @@
 {
-  "name": "Vishray Technologies",
+  "name": "Vishray ERP",
   "short_name": "Vishray",
-  "description": "CRM, web, and mobile development solutions for growth-focused businesses.",
+  "description": "Vishray ERP: CRM, HRMS, Hospital, Factory and Accounts software.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#059669",
+  "theme_color": "#0f766e",
   "categories": ["business", "productivity", "technology"],
   "icons": [
     {

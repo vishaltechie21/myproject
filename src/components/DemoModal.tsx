@@ -1,57 +1,53 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
-import LeadForm from './LeadForm';
+import { useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import LeadForm from "./LeadForm";
 
-interface DemoModalProps {
+type DemoModalProps = {
   isOpen: boolean;
   onClose: () => void;
-}
+  interest?: string;
+};
 
-const DemoModal: React.FC<DemoModalProps> = ({ isOpen, onClose }) => {
+export default function DemoModal({ isOpen, onClose, interest }: DemoModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // The native dialog keeps focus inside, closes on Escape and returns focus afterwards.
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    const dialog = dialogRef.current;
+    if (!dialog || !isOpen) return;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = 'unset';
+      dialog.close();
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose} />
-      
-      <div className="bg-white rounded-[2rem] w-full max-w-lg relative z-10 overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
-        <button 
-          onClick={onClose}
-          className="absolute top-6 right-6 p-2 rounded-full bg-slate-50 text-slate-400 hover:text-slate-900 transition-colors"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="p-8 md:p-12">
-          <h2 className="text-3xl font-black text-slate-950 mb-2 uppercase italic leading-none">
-            Book <span className="text-success text-4xl">Demo.</span>
-          </h2>
-          <p className="text-slate-500 font-medium mb-10 leading-relaxed">
-            Take the architectural leap with Vishray's high-fidelity CRM ecosystems.
-          </p>
-
-          <LeadForm />
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="demo-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => event.target === dialogRef.current && onClose()}
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl bg-white text-left text-ink shadow-2xl backdrop:bg-night/70"
+    >
+      <div className="p-6 sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="demo-title" className="text-2xl font-semibold tracking-tight">Book a free demo</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-1 cursor-pointer rounded-lg p-2 text-muted hover:bg-paper hover:text-ink">
+            <X className="h-5 w-5" />
+          </button>
         </div>
-
-        <div className="bg-slate-50/50 p-6 text-center border-t border-slate-100">
-           <div className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Confidentiality Assured • ISO 27001 Compliant</div>
-        </div>
+        <p className="mb-6 mt-2 text-muted">Tell us who you are. We will show you the software on a call.</p>
+        <LeadForm interest={interest} />
       </div>
-    </div>
+    </dialog>
   );
-};
-
-export default DemoModal;
+}

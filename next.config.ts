@@ -4,25 +4,20 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   experimental: {
-    optimizePackageImports: ["lucide-react", "framer-motion"],
+    optimizePackageImports: ["lucide-react"],
   },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**.giphy.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'i.pravatar.cc',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
+  },
+  // Old addresses that people or search engines may still have.
+  async redirects() {
+    return [
+      { source: "/solutions/marketing", destination: "/products/crm", permanent: true },
+      { source: "/solutions/service", destination: "/products/crm", permanent: true },
+      { source: "/solutions/operations", destination: "/products/hrms", permanent: true },
+      { source: "/websites", destination: "/services/web", permanent: true },
+    ];
   },
 };
 

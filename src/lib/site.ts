@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 export type BlogPost = {
   id: string;
   slug: string;
@@ -8,16 +10,17 @@ export type BlogPost = {
   updatedAt?: string;
   author: string;
   category: string;
-  image: string;
+  image?: string;
   readTime: string;
   relatedServices: string[];
 };
 
 export const siteConfig = {
   name: "Vishray Technologies",
+  product: "Vishray ERP",
   url: "https://vishray.me",
   description:
-    "Vishray Technologies makes CRM, HRMS, Hospital Management and Accounts software, and builds websites and mobile apps.",
+    "Vishray ERP is business software with five modules: Real Estate CRM, HRMS & Payroll, Hospital, Factory and Accounts. Vishray Technologies also builds websites and mobile apps.",
   contact: {
     email: "vishraytechnoloy@gmail.com",
     phone: "+91 97609 10521",
@@ -27,53 +30,68 @@ export const siteConfig = {
   },
 };
 
+/** Title, description, canonical link and share preview for one page. */
+export function pageMeta(title: string, description: string, path: string): Metadata {
+  const url = `${siteConfig.url}${path}`;
+  const images = [{ url: "/og-image.png", width: 1200, height: 630, alt: `${siteConfig.product} on screen` }];
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: siteConfig.product, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+/** A tour of all the modules together. */
+export const overviewVideo = { src: "/videos/overview.mp4", poster: "/videos/overview.webp", seconds: 34 };
+
 export const blogPosts: BlogPost[] = [
   {
     id: "1",
     slug: "crm-logic-for-real-estate-teams",
-    title: "CRM Logic for Real Estate Teams That Need Faster Follow-Up",
+    title: "How real estate teams can follow up on leads faster",
     excerpt:
-      "A practical look at how a structured CRM workflow reduces lead leakage and improves handoff speed.",
+      "A lead that waits goes cold. Here is what to record, and why it helps the next person reply quickly.",
     content:
       "Real estate teams move quickly, and lead follow-up has to move faster.\n\nThe core of the system is not just capturing a lead, but routing it to the right person, at the right time, with the right context.\n\nWhen your CRM stores source, project, budget, and status in a consistent way, your team can respond faster and measure outcomes more clearly.",
     date: "2026-03-01",
     updatedAt: "2026-03-22",
-    author: "Vishray Editorial",
+    author: "Vishray team",
     category: "CRM",
-    image: "/assets/blog-crm.png",
+    image: "/screens/crm-leads.webp",
     readTime: "4 min read",
-    relatedServices: ["/services/crm", "/contact"],
+    relatedServices: ["/products/crm", "/contact"],
   },
   {
     id: "2",
     slug: "website-speed-that-converts",
-    title: "Website Speed Is a Conversion Tool, Not Just a Technical Metric",
+    title: "A faster website brings more enquiries",
     excerpt:
-      "Performance improvements impact trust, bounce rate, and the number of people who actually contact your team.",
+      "Speed affects how much visitors trust you, and how many of them contact you.",
     content:
       "A slow website quietly costs leads.\n\nIf the first interaction feels delayed or unstable, buyers and clients assume the rest of the experience will be the same.\n\nSpeed, layout stability, and simple navigation all improve the chance that a visitor becomes a qualified inquiry.",
     date: "2026-02-14",
     updatedAt: "2026-03-10",
-    author: "Vishray Editorial",
+    author: "Vishray team",
     category: "Web Performance",
-    image: "/assets/blog-web-speed.png",
     readTime: "3 min read",
-    relatedServices: ["/websites", "/services/web"],
+    relatedServices: ["/services/web", "/contact"],
   },
   {
     id: "3",
     slug: "automation-for-finance-operations",
-    title: "Automation Patterns for Finance Operations Teams",
+    title: "Repeated work a finance team can hand to software",
     excerpt:
-      "Use automation to remove repetitive tasks from lead qualification, document collection, and reporting.",
+      "Reminders, document collection and status updates are good places to start.",
     content:
       "Automation works best when it supports the workflow instead of replacing it.\n\nFor finance teams, that usually means repetitive intake tasks, status updates, reminders, and document tracking.\n\nThe result is a cleaner operation with fewer missed steps and better visibility for the team.",
     date: "2026-01-20",
     updatedAt: "2026-02-05",
-    author: "Vishray Editorial",
+    author: "Vishray team",
     category: "Automation",
-    image: "/assets/blog-automation.png",
+    image: "/screens/accounts-payroll.webp",
     readTime: "5 min read",
-    relatedServices: ["/solutions/operations", "/services"],
+    relatedServices: ["/products/accounts", "/services"],
   },
 ];

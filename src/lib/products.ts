@@ -1,4 +1,4 @@
-import { BedDouble, Building2, Calculator, Users, type LucideIcon } from "lucide-react";
+import { BedDouble, Building2, Calculator, Factory, Users, type LucideIcon } from "lucide-react";
 
 export type ProductMenu = {
   title: string;
@@ -19,7 +19,20 @@ export type Product = {
   /** The module's menus, as they appear in the software. */
   menus: ProductMenu[];
   worksWith: string;
+  /** A short narrated tour recorded on the real screens. */
+  video: { src: string; poster: string; seconds: number };
+  /** Real screens of the software, filled with demo data. The first one is the cover. */
+  shots: ProductShot[];
 };
+
+export type ProductShot = {
+  src: string;
+  title: string;
+  text: string;
+};
+
+const shot = (name: string, title: string, text: string): ProductShot => ({ src: `/screens/${name}.webp`, title, text });
+const video = (name: string, seconds: number) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, seconds });
 
 /**
  * The modules of the Vishray software. The navbar, home page, footer, sitemap
@@ -50,6 +63,15 @@ export const products: Product[] = [
       { title: "Tools & Support", items: ["Support tickets", "Activity logs", "Print formats", "Active sessions"] },
     ],
     worksWith: "Bookings, brokerage and refunds can be posted to Accounts.",
+    video: video("crm", 44),
+    shots: [
+      shot("crm-leads", "All your leads in one list", "See how many leads came from Meta, Google, Housing or your website, who is handling each one, and which have not been contacted yet."),
+      shot("crm-units", "Every unit, by colour", "Open a tower and see which units are available, booked, on hold or registered. Your sales team stops asking the office."),
+      shot("crm-whatsapp", "WhatsApp inside the CRM", "Read and answer customer messages next to the lead, so the whole conversation stays with the company."),
+      shot("crm-deals", "Deals by stage", "Follow each deal from qualified to site visit, quotation, negotiation and booking."),
+      shot("crm-calls", "Call history", "Incoming, outgoing and missed calls in one log, with the agent and the call length."),
+      shot("crm-dashboard", "The day at a glance", "New leads, deals won and lost, open tasks and missed calls on the first screen."),
+    ],
   },
   {
     slug: "hrms",
@@ -75,6 +97,14 @@ export const products: Product[] = [
       { title: "Portal Setup", items: ["Branding", "Modules and access", "Announcements and policies", "Portal audit logs"] },
     ],
     worksWith: "Payroll, statutory dues and staff advances can be posted to Accounts.",
+    video: video("hrms", 48),
+    shots: [
+      shot("hrms-attendance", "The whole month on one sheet", "Present, absent, half day, leave and weekly off for every employee, in one view you can export to Excel."),
+      shot("hrms-payslips", "Salary worked out, payslips ready", "Paid days, deductions and net pay for each person. Release payslips and download them as PDF."),
+      shot("hrms-leaves", "Leave balances", "See how much leave each person has taken and what is left, for every leave type."),
+      shot("hrms-portal", "A login for every employee", "Staff clock in, apply for leave, see payslips and raise requests on their own, from a laptop or phone."),
+      shot("hrms-dashboard", "HR dashboard", "Who is present, who is on leave, what is pending, and the latest notices."),
+    ],
   },
   {
     slug: "hospital",
@@ -96,6 +126,44 @@ export const products: Product[] = [
       { title: "Doctors & Staff", items: ["Doctors and schedules", "Departments", "Staff logins"] },
     ],
     worksWith: "Daily revenue, TPA claims and doctor payouts can be posted to Accounts.",
+    video: video("hospital", 38),
+    shots: [
+      shot("hospital-beds", "A live bed board", "Green is free, red is occupied, yellow is reserved. See every ward without walking to it."),
+      shot("hospital-billing", "A fast pharmacy counter", "Scan or type a medicine, take cash, card or UPI, and print the bill or send it on WhatsApp."),
+      shot("hospital-dashboard", "Today at the front desk", "Patients, appointments, the OPD queue, revenue and outstanding dues on one screen."),
+      shot("hospital-stock", "Medicines and expiry", "Stock, low stock and the nearest expiry date for each medicine."),
+      shot("hospital-admissions", "Admissions", "Admit, transfer and discharge patients, with the full bed history."),
+      shot("hospital-reports", "Sales reports", "What was billed, what was collected and what is still pending, day by day."),
+    ],
+  },
+  {
+    slug: "factory",
+    name: "Factory Management",
+    shortName: "Factory",
+    audience: "Footwear, garment, furniture and electronics units",
+    tagline: "Stock, production, GST bills and wages for a working factory.",
+    description:
+      "Buy material, issue it to the floor, see how many pieces are at each stage, dispatch with a GST bill, and pay piece-rate or daily wages from the same entries.",
+    icon: Factory,
+    highlights: ["Material stock and purchase", "Work orders, stage by stage", "Dispatch and GST bills", "Job work and wages"],
+    menus: [
+      { title: "Stock & Buying", items: ["Factory dashboard", "Stock", "Purchase orders", "Goods receipts", "Material issues", "Stock and product counts"] },
+      { title: "Production", items: ["Work orders", "Work done at each stage", "Rejects and rework"] },
+      { title: "Selling", items: ["Customer orders", "Dispatches and GST bills", "Sales returns", "Labels with barcode", "Files for Tally"] },
+      { title: "Job Work & Wages", items: ["Job work challans", "Job work receipts", "Piece-rate and daily wages", "Advances"] },
+      { title: "Lists", items: ["Materials (Excel import)", "Products with colours and sizes", "Workers and job workers", "Stages", "Stores"] },
+      { title: "Settings", items: ["Staff logins by role", "Factory settings", "Video lessons"] },
+    ],
+    worksWith: "Sales and purchase entries can be exported for Tally.",
+    video: video("factory", 61),
+    shots: [
+      shot("factory-workorder", "See where every piece is", "Open a work order and see how many pieces are cut, stitched, finished or still waiting, size by size."),
+      shot("factory-dashboard", "The floor at a glance", "Stock value, low material, open work orders, late orders and what is with job workers."),
+      shot("factory-stock", "Material stock", "What is in stock, what is on order and what has gone below the reorder level."),
+      shot("factory-dispatch", "Dispatch and GST bill", "Send part or all of an order, count the cartons and make the GST bill from the dispatch."),
+      shot("factory-stages", "Your own stages", "Cutting, stitching, lasting, finishing, packing: set the stages your product really goes through."),
+      shot("factory-wages", "Wages from the work done", "Piece-rate and daily wages, with advances taken off."),
+    ],
   },
   {
     slug: "accounts",
@@ -116,6 +184,14 @@ export const products: Product[] = [
       { title: "Reports", items: ["Trial balance", "Profit & loss", "Balance sheet"] },
     ],
     worksWith: "Takes entries from CRM, HRMS and Hospital.",
+    video: video("accounts", 35),
+    shots: [
+      shot("accounts-dashboard", "Your money on one screen", "Bank balance, money to receive, money to pay and profit, with a count of the entries each module has sent."),
+      shot("accounts-rera", "RERA 70/30 escrow", "For builders: see the escrow and free balances, booking advances and TDS on each receipt."),
+      shot("accounts-payroll", "Payroll to accounts", "Approved salary runs come from HRMS. Preview the entry, then post it."),
+      shot("accounts-invoices", "Sales invoices", "Record invoices and see which are posted, in draft or cancelled."),
+      shot("accounts-trial-balance", "Trial balance", "Debits, credits and the difference, worked out from posted entries."),
+    ],
   },
 ];
 

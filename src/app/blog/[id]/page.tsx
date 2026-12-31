@@ -17,7 +17,7 @@ type BlogRecord = {
   updatedAt?: string;
   author: string;
   category: string;
-  image: string;
+  image?: string;
   readTime: string;
   relatedServices: string[];
 };
@@ -54,9 +54,9 @@ const parseStoredPosts = (raw: string | null): BlogRecord[] => {
       excerpt: (post.content || "").slice(0, 160) + "...",
       content: post.content || "",
       date: post.date || new Date().toISOString().slice(0, 10),
-      author: "Vishray Editorial",
+      author: "Vishray team",
       category: "Insights",
-      image: post.image || "/assets/blog-web-speed.png",
+      image: post.image || undefined,
       readTime: "3 min read",
       relatedServices: ["/services", "/contact"],
     }));
@@ -78,6 +78,19 @@ const subscribeToBlogStore = (onStoreChange: () => void) => {
     window.removeEventListener("storage", handler);
     window.removeEventListener("vishray_blogs_updated", handler as EventListener);
   };
+};
+
+const linkLabels: Record<string, string> = {
+  "/products/crm": "See the Real Estate CRM",
+  "/products/accounts": "See the Accounts module",
+  "/services/web": "See website services",
+  "/services": "See all services",
+  "/contact": "Contact us",
+};
+
+const formatDate = (value: string) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 };
 
 export default function BlogDetailPage() {
@@ -104,7 +117,7 @@ export default function BlogDetailPage() {
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.updatedAt || post.date,
-    image: [`${siteConfig.url}${post.image}`],
+    image: [`${siteConfig.url}${post.image ?? "/og-image.png"}`],
     author: {
       "@type": "Person",
       name: post.author,
@@ -114,7 +127,7 @@ export default function BlogDetailPage() {
       name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${siteConfig.url}/assets/logo.png`,
+        url: `${siteConfig.url}/icon.png`,
       },
     },
     mainEntityOfPage: canonical,
@@ -146,78 +159,37 @@ export default function BlogDetailPage() {
   };
 
   return (
-    <article className="bg-white text-slate-900">
-      <Script
-        id="article-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <Script
-        id="breadcrumb-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+    <article>
+      <Script id="article-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c") }} />
+      <Script id="breadcrumb-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
 
-      <header className="border-b border-emerald-100 bg-emerald-50/70">
-        <div className="max-w-4xl mx-auto px-6 pt-24 pb-10 md:pt-32 md:pb-14">
-          <Link href="/blog" className="text-emerald-700 font-semibold hover:text-emerald-800">
-            Back to blog
-          </Link>
-          <p className="mt-5 text-xs uppercase tracking-[0.2em] text-emerald-700 font-semibold">
-            {post.category}
+      <header className="border-b border-line bg-paper">
+        <div className="wrap py-14 sm:py-16">
+          <Link href="/blog" className="link">All articles</Link>
+          <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">{post.title}</h1>
+          <p className="mt-4 text-muted">
+            {post.author}, {formatDate(post.date)}. {post.readTime}.
           </p>
-          <h1 className="mt-2 text-4xl md:text-5xl font-bold leading-tight">{post.title}</h1>
-          <p className="mt-4 text-slate-600">{post.excerpt}</p>
-          <div className="mt-4 text-sm text-slate-500">
-            {new Date(post.date).toLocaleDateString()} · {post.readTime} · {post.author}
-          </div>
         </div>
       </header>
 
-      <section className="max-w-4xl mx-auto px-6 py-8 md:py-10">
-        <div className="relative h-64 md:h-96 rounded-2xl overflow-hidden border border-slate-200">
-          <Image
-            src={post.image}
-            alt={post.title}
-            fill
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover"
-            priority
-          />
-        </div>
-      </section>
-
-      <section className="max-w-4xl mx-auto px-6 pb-14 md:pb-20">
-        <h2 className="text-2xl font-bold">Article</h2>
-        <div className="mt-4 prose prose-slate max-w-none">
-          {post.content.split("\n").map((paragraph, idx) => (
-            <p key={`${post.slug}-${idx}`} className="text-slate-700 leading-8">
-              {paragraph}
-            </p>
+      <div className="wrap py-12 lg:py-16">
+        {post.image && (
+          <div className="relative mb-12 aspect-video max-w-4xl overflow-hidden rounded-xl border border-line">
+            <Image src={post.image} alt="" fill sizes="(max-width: 1024px) 100vw, 896px" className="object-cover" />
+          </div>
+        )}
+        <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
+          {post.content.split("\n").filter(Boolean).map((paragraph, index) => (
+            <p key={`${post.slug}-${index}`}>{paragraph}</p>
           ))}
         </div>
-
-        <div className="mt-10 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-6">
-          <h3 className="text-xl font-semibold">Related Services</h3>
-          <div className="mt-3 flex flex-wrap gap-3">
-            {post.relatedServices.map((serviceHref) => (
-              <Link
-                key={serviceHref}
-                href={serviceHref}
-                className="px-4 py-2 rounded-lg bg-white border border-emerald-200 text-emerald-700 font-semibold hover:bg-emerald-50"
-              >
-                {serviceHref.replace("/services/", "").replace("/", "").toUpperCase() || "SERVICES"}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700"
-            >
-              Contact Team
-            </Link>
-          </div>
+        <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
+          {post.relatedServices.map((href) => (
+            <Link key={href} href={href} className="btn-secondary">{linkLabels[href] ?? "Read more"}</Link>
+          ))}
         </div>
-      </section>
+      </div>
     </article>
   );
 }
