@@ -7,7 +7,7 @@ import ProductVideo from "@/components/ProductVideo";
 import { productHref, products } from "@/lib/products";
 import { overviewVideo, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Product videos", "Short videos of Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts, recorded on the real screens.", "/demo");
+export const metadata = pageMeta("ERP Demo Videos in Hindi", "Short Hindi videos of Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts, recorded on the real screens.", "/demo");
 
 export default function DemoPage() {
   return (

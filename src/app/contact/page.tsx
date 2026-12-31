@@ -4,7 +4,7 @@ import PageHeader from "@/components/PageHeader";
 import { enquiryApp, enquiryUrl } from "@/lib/contact";
 import { pageMeta, siteConfig } from "@/lib/site";
 
-export const metadata = pageMeta("Contact", "Call, WhatsApp or email Vishray Technologies, or book a free demo of Vishray ERP.", "/contact");
+export const metadata = pageMeta("Contact Vishray Technologies, Meerut", "Call or WhatsApp +91 97609 10521, email us, or book a free demo of Vishray ERP. Our office is in Pallavpuram Phase 2, Modipuram, Meerut.", "/contact");
 
 export default function ContactPage() {
   const { phone, email, address } = siteConfig.contact;

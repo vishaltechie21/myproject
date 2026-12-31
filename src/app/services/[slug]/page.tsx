@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  return service ? pageMeta(service.name, service.description, serviceHref(service)) : {};
+  return service ? pageMeta(service.seo.title, service.description, serviceHref(service)) : {};
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -26,7 +26,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
-      <PageHeader title={service.name} lead={`${service.tagline} ${service.description}`}>
+      <PageHeader title={service.seo.heading} lead={`${service.tagline} ${service.description}`}>
         <DemoButton interest="Website or mobile app">Ask for a quote</DemoButton>
         {service.slug === "crm" && <Link href="/products/crm" className="btn-secondary">See our ready-made CRM</Link>}
       </PageHeader>

@@ -10,8 +10,9 @@ import Screen from "@/components/Screen";
 import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { overviewVideo, pageMeta, siteConfig } from "@/lib/site";
 
-const title = "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software";
-export const metadata = { ...pageMeta(title, siteConfig.description, ""), title: { absolute: title } };
+const title = "ERP Software for Hospitals, Factories & Builders | Vishray";
+const description = "ERP software for Indian businesses: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Take one module or all five. From ₹1,199 per month.";
+export const metadata = { ...pageMeta(title, description, ""), title: { absolute: title } };
 
 const postings = [
   { from: "Hospital", text: "The day's collection, insurance claims and doctor payouts", href: "/products/hospital" },
@@ -38,12 +39,14 @@ export default function Home() {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
       logo: `${siteConfig.url}/icon.png`,
       description: siteConfig.description,
       email: siteConfig.contact.email,
       telephone: siteConfig.contact.phone,
+      address: { "@type": "PostalAddress", ...siteConfig.contact.postal },
       sameAs: ["https://github.com/vishaltechie21", "https://linkedin.com/in/vishal-thakur-vt"],
     },
     {
@@ -65,7 +68,7 @@ export default function Home() {
 
       <section className="border-b border-line bg-paper">
         <div className="wrap pb-16 pt-14 sm:pt-20 lg:pb-20">
-          <h1 className="h-page max-w-4xl">Run your whole business on one system</h1>
+          <h1 className="h-page max-w-4xl">ERP software to run your whole business on one system</h1>
           <p className="lead mt-5 max-w-2xl">
             Vishray ERP has a module for each part of the work: hospital, staff, factory, sales and accounts. Start with one and add the rest when you need them.
           </p>

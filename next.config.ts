@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       { source: "/solutions/marketing", destination: "/products/crm", permanent: true },
       { source: "/solutions/service", destination: "/products/crm", permanent: true },
       { source: "/solutions/operations", destination: "/products/hrms", permanent: true },
+      { source: "/blog/1", destination: "/blog/crm-logic-for-real-estate-teams", permanent: true },
+      { source: "/blog/2", destination: "/blog/website-speed-that-converts", permanent: true },
+      { source: "/blog/3", destination: "/blog/automation-for-finance-operations", permanent: true },
       { source: "/websites", destination: "/services/web", permanent: true },
     ];
   },

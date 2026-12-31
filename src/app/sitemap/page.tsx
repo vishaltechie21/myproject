@@ -2,12 +2,15 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { productHref, products } from "@/lib/products";
 import { serviceHref, services } from "@/lib/services";
-import { blogPosts, pageMeta } from "@/lib/site";
+import { blogPosts } from "@/lib/blog";
+import { pageMeta } from "@/lib/site";
+import { solutionHref, solutions } from "@/lib/solutions";
 
 export const metadata = pageMeta("Sitemap", "Every page on the Vishray website.", "/sitemap");
 
 const groups = [
-  { title: "Vishray ERP", links: [{ name: "All modules", href: "/products" }, ...products.map((product) => ({ name: product.name, href: productHref(product) })), { name: "By type of business", href: "/solutions" }, { name: "Videos", href: "/demo" }, { name: "Pricing", href: "/pricing" }] },
+  { title: "Vishray ERP", links: [{ name: "All modules", href: "/products" }, ...products.map((product) => ({ name: product.name, href: productHref(product) })), { name: "Videos", href: "/demo" }, { name: "Pricing", href: "/pricing" }] },
+  { title: "By type of business", links: [{ name: "All types", href: "/solutions" }, ...solutions.map((solution) => ({ name: solution.name, href: solutionHref(solution) }))] },
   { title: "Services", links: [{ name: "All services", href: "/services" }, ...services.map((service) => ({ name: service.name, href: serviceHref(service) }))] },
   { title: "Company", links: [{ name: "Home", href: "/" }, { name: "About", href: "/about" }, { name: "Contact", href: "/contact" }, { name: "Help", href: "/help-center" }, { name: "Security", href: "/security" }] },
   { title: "Blog", links: [{ name: "All articles", href: "/blog" }, ...blogPosts.map((post) => ({ name: post.title, href: `/blog/${post.slug}` }))] },

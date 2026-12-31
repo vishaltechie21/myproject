@@ -3,6 +3,8 @@ import { Database, Globe, Palette, Smartphone, type LucideIcon } from "lucide-re
 export type Service = {
   slug: string;
   name: string;
+  /** Page title and main heading, in the words people search for. */
+  seo: { title: string; heading: string };
   icon: LucideIcon;
   tagline: string;
   description: string;
@@ -13,6 +15,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "web",
+    seo: { title: "Website Design Company in Meerut", heading: "Website design and hosting" },
     name: "Websites",
     icon: Globe,
     tagline: "A website your customers can read, use and contact you from.",
@@ -32,6 +35,7 @@ export const services: Service[] = [
   },
   {
     slug: "mobile",
+    seo: { title: "Mobile App Development in Meerut", heading: "Mobile app development" },
     name: "Mobile apps",
     icon: Smartphone,
     tagline: "Android and iPhone apps, from first idea to the app stores.",
@@ -51,6 +55,7 @@ export const services: Service[] = [
   },
   {
     slug: "uiux",
+    seo: { title: "UI/UX Design Services in Meerut", heading: "UI/UX design services" },
     name: "UI/UX design",
     icon: Palette,
     tagline: "Screens that people understand the first time.",
@@ -70,6 +75,7 @@ export const services: Service[] = [
   },
   {
     slug: "crm",
+    seo: { title: "Custom CRM Development", heading: "Custom CRM development" },
     name: "Custom CRM",
     icon: Database,
     tagline: "A CRM shaped around the way your team already works.",

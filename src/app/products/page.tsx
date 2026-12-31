@@ -5,9 +5,9 @@ import DemoButton from "@/components/DemoButton";
 import PageHeader from "@/components/PageHeader";
 import Screen from "@/components/Screen";
 import { productHref, products } from "@/lib/products";
-import { pageMeta, siteConfig } from "@/lib/site";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("All modules", siteConfig.description, "/products");
+export const metadata = pageMeta("ERP Software Modules", "See all five Vishray ERP modules: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Each one works on its own or with the others.", "/products");
 
 export default function ProductsPage() {
   return (

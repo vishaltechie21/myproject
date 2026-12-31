@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://vishray.me/sitemap.xml
-Host: https://vishray.me
+Sitemap: https://www.vishray.me/sitemap.xml

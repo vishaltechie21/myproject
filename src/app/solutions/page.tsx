@@ -4,8 +4,9 @@ import PageHeader from "@/components/PageHeader";
 import Screen from "@/components/Screen";
 import { productHref, products } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
+import { solutionHref, solutions } from "@/lib/solutions";
 
-export const metadata = pageMeta("By type of business", "Which Vishray ERP modules suit hospitals, offices, factories and builders.", "/solutions");
+export const metadata = pageMeta("ERP for Hospitals, Factories and Builders", "Which Vishray ERP modules suit hospitals, offices, factories and builders, with pages for footwear, garment and furniture units, RERA escrow and wages.", "/solutions");
 
 const businesses = [
   { title: "Hospitals and clinics", text: "One patient record from the front desk to the final bill: appointments, OPD queue, beds, lab, pharmacy and dues.", modules: ["hospital", "accounts", "hrms"], screen: "hospital-dashboard" },
@@ -38,6 +39,21 @@ export default function SolutionsPage() {
           </section>
         ))}
       </div>
+      <section className="border-t border-line bg-paper">
+        <div className="wrap py-14 lg:py-16">
+          <h2 className="h-section">Read about your kind of work</h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((solution) => (
+              <li key={solution.slug}>
+                <Link href={solutionHref(solution)} className="block h-full rounded-lg border border-line bg-white p-5 transition-colors hover:border-brand">
+                  <span className="font-medium">{solution.name}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{solution.seo.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <CtaBand />
     </>
   );
