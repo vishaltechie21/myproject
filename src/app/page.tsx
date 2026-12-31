@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Vishray Technologies | Building Smart Digital Solutions",
   description:
-    "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+    "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
   alternates: {
     canonical: "https://vishray.me",
   },
   openGraph: {
     title: "Vishray Technologies | Building Smart Digital Solutions",
     description:
-      "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+      "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
     url: "https://vishray.me",
   },
   twitter: {
     title: "Vishray Technologies | Building Smart Digital Solutions",
     description:
-      "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+      "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
   },
 };
 
@@ -29,8 +30,9 @@ export default function Home() {
     "url": "https://vishray.me",
     "logo": "https://vishray.me/icon.png",
     "image": "https://vishray.me/og-image.png",
-    "description": "Vishray Technologies builds CRM systems, managed websites, mobile apps, and growth tools for real estate and finance businesses.",
-    "email": "precision@vishray.io",
+    "description": siteConfig.description,
+    "email": siteConfig.contact.email,
+    "telephone": siteConfig.contact.phone,
     "sameAs": [
       "https://github.com/vishaltechie21",
       "https://linkedin.com/in/vishal-thakur-vt"
@@ -60,7 +62,7 @@ export default function Home() {
         "item": {
           "@type": "Service",
           "name": "CRM Development",
-          "description": "Custom CRM systems specialized for Real Estate and Finance sectors with automated lead capturing and calling integrations.",
+          "description": "Custom CRM systems for real estate businesses, with automated lead capturing and calling integrations.",
           "provider": {
             "@type": "Organization",
             "name": "Vishray Technologies"

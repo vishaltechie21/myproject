@@ -64,7 +64,7 @@ export default function WebDevPage() {
                </div>
                <div className="flex-1 w-full max-w-lg lg:max-w-none bg-slate-50 rounded-[3rem] p-12 border border-slate-100 shadow-2xl relative overflow-hidden group">
                   <div className="aspect-video relative rounded-2xl overflow-hidden border border-slate-200 grayscale group-hover:grayscale-0 transition-all duration-700">
-                    <Image src="/assets/emerald-abstract-geometric.png" alt="Web Logic" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image src="/assets/web-dev-service.png" alt="Web Logic" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                </div>
             </div>

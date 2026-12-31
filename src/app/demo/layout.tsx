@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Book a Free Software Demo",
-  description: "Schedule a live, free software demo with our technical architects. See how Vishray CRMs and custom tools can scale your real estate or DSA business operations.",
+  description: "Schedule a live, free software demo with our technical architects. See how Vishray CRM, HRMS, Hospital and Accounts software can work for your business.",
   alternates: {
     canonical: "https://vishray.me/demo",
   },
   openGraph: {
     title: "Book a Free Software Demo | Vishray Technologies",
-    description: "Schedule a live, free software demo with our technical architects. See how Vishray CRMs and custom tools can scale your real estate or DSA business operations.",
+    description: "Schedule a live, free software demo with our technical architects. See how Vishray CRM, HRMS, Hospital and Accounts software can work for your business.",
     url: "https://vishray.me/demo",
   },
 };

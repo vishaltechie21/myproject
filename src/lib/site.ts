@@ -17,7 +17,14 @@ export const siteConfig = {
   name: "Vishray Technologies",
   url: "https://vishray.me",
   description:
-    "Vishray Technologies builds CRM systems, managed websites, mobile apps, and growth tools for real estate and finance businesses.",
+    "Vishray Technologies makes CRM, HRMS, Hospital Management and Accounts software, and builds websites and mobile apps.",
+  contact: {
+    email: "vishraytechnoloy@gmail.com",
+    phone: "+91 97609 10521",
+    address: "123 Tech Square, Smart City, India",
+    /** Country code and number, digits only (e.g. 91 then 10 digits). Leave empty to send enquiries by email. */
+    whatsapp: "919760910521",
+  },
 };
 
 export const blogPosts: BlogPost[] = [

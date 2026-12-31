@@ -72,7 +72,7 @@ export default function MobileAppPage() {
                </div>
                <div className="flex-1 w-full max-w-sm lg:max-w-none bg-slate-50 rounded-[3rem] p-12 border border-slate-100 shadow-2xl relative overflow-hidden group">
                   <div className="aspect-[9/16] relative rounded-2xl overflow-hidden border border-slate-200 grayscale group-hover:grayscale-0 transition-all duration-700 h-[500px] mx-auto">
-                    <Image src="/assets/emerald-abstract-geometric.png" alt="Mobile Logic" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image src="/assets/mobile-app-service.png" alt="Mobile Logic" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   </div>
                </div>
             </div>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 import { ArrowLeft, Cookie } from 'lucide-react';
 
 export default function CookiePolicy() {
@@ -59,7 +60,7 @@ export default function CookiePolicy() {
 
             <div className="pt-10 border-t border-slate-200">
               <p className="text-slate-600 text-lg">
-                For detailed technical data on our cookie implementation, contact <span className="text-emerald-600 font-bold border-b border-emerald-500/30">precision@vishray.io</span>.
+                For detailed technical data on our cookie implementation, contact <span className="text-emerald-600 font-bold border-b border-emerald-500/30">{siteConfig.contact.email}</span>.
               </p>
             </div>
           </div>

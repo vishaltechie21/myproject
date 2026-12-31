@@ -70,7 +70,7 @@ const BlogNotification = () => {
         <div className="flex flex-col">
            {newBlog.image && (
              <div className="relative w-full h-40">
-                <Image src={newBlog.image || "/assets/emerald-abstract-geometric.png"} alt={newBlog.title} fill className="object-cover" />
+                <Image src={newBlog.image} alt={newBlog.title} fill className="object-cover" />
                 <div className="absolute top-4 left-4 bg-emerald-500 text-slate-950 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 shadow-lg">
                    <Sparkles className="w-3 h-3" /> New Release
                 </div>

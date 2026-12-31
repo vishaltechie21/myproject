@@ -4,42 +4,21 @@ import React from 'react';
 import Link from 'next/link';
 import { 
   ArrowLeft, 
-  Target, 
-  Settings, 
-  Users, 
   ArrowRight,
   Sparkles,
   Zap,
-  Globe,
-  Building2,
-  HandCoins,
-  BarChart3
+  Globe
 } from 'lucide-react';
+import { productHref, products } from '@/lib/products';
 
 export default function Solutions() {
-  const solutions = [
-    {
-      title: 'Real Estate CRM',
-      href: '/solutions/operations',
-      desc: 'High-fidelity project tracking, lead scoring, and automated inventory sync for builders.',
-      icon: <Building2 className="w-8 h-8" />,
-      tag: 'Developers'
-    },
-    {
-      title: 'Loan / DSA CRM',
-      href: '/solutions/service',
-      desc: 'Sub-second lead routing, doc tracking, and payout automation for loan agencies.',
-      icon: <HandCoins className="w-8 h-8" />,
-      tag: 'Finance'
-    },
-    {
-      title: 'Marketing Velocity',
-      href: '/solutions/marketing',
-      desc: 'Seamless Meta & Google Ads sync with intelligent automated lead capture.',
-      icon: <BarChart3 className="w-8 h-8" />,
-      tag: 'Acquisition'
-    }
-  ];
+  const solutions = products.map((product) => ({
+    title: product.name,
+    href: productHref(product),
+    desc: product.tagline,
+    icon: <product.icon className="w-8 h-8" />,
+    tag: product.shortName,
+  }));
 
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-success/10 selection:text-success">
@@ -57,7 +36,7 @@ export default function Solutions() {
             <h1 className="text-4xl md:text-7xl font-black text-slate-950 tracking-tighter leading-none italic uppercase">Industry <span className="text-success">Focus.</span></h1>
           </div>
           <p className="text-slate-500 text-lg md:text-xl font-medium italic max-w-2xl leading-relaxed">
-            Architecting specialized high-fidelity logic for the most demanding real estate and financial projects.
+            Software for real estate firms, hospitals and clinics, HR teams and accounts departments.
           </p>
         </div>
       </section>
@@ -65,9 +44,9 @@ export default function Solutions() {
       {/* Solutions Grid */}
       <section className="py-24 lg:py-40 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {solutions.map((item, idx) => (
-              <div key={idx} className="group">
+              <Link key={idx} href={item.href} className="group block">
                 <div className="bg-slate-50/50 p-12 rounded-[40px] border border-slate-100 h-[450px] flex flex-col justify-between hover:border-success/30 hover:bg-white transition-all duration-500 shadow-xl shadow-slate-200/20 relative overflow-hidden">
                    <div className="absolute top-8 right-8 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-400 group-hover:text-success group-hover:bg-success/5 transition-colors">
                       {item.tag}
@@ -82,11 +61,11 @@ export default function Solutions() {
                       </p>
                    </div>
                    <div className="flex items-center gap-2 text-success font-black uppercase tracking-widest text-[10px] group-hover:gap-4 transition-all">
-                      Deploy Solution <ArrowRight className="w-4 h-4" />
+                      See features <ArrowRight className="w-4 h-4" />
                    </div>
                    <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-success/5 rounded-full blur-3xl group-hover:bg-success/10 transition-colors" />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -101,7 +80,7 @@ export default function Solutions() {
             </div>
             <h2 className="text-4xl md:text-6xl font-black text-slate-950 mb-8 tracking-tighter italic uppercase underline decoration-success/20 underline-offset-8">Universal Sector Velocity.</h2>
             <p className="text-slate-500 text-lg mb-12 font-medium italic leading-relaxed">
-               Whether you need a full-scale Loan Hub or a targeted Real Estate project manager, Vishray Technologies provides the high-fidelity ecosystem to dominate your sector.
+               Use one module or all four. CRM, HRMS and Hospital connect to Accounts, so entries do not have to be typed twice.
             </p>
             <Link href="/" className="bg-success text-white px-12 py-5 rounded-2xl font-black text-lg hover:scale-105 transition-all shadow-xl shadow-success/20 uppercase tracking-widest">
                Initiate System Audit

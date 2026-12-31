@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { productHref, products } from '@/lib/products';
 import { ArrowLeft, Map, Globe, Briefcase, Info, MessageCircle, Shield, FileText, AlertTriangle } from 'lucide-react';
 
 export default function Sitemap() {
@@ -28,9 +29,11 @@ export default function Sitemap() {
       ],
     },
     {
-      title: 'Product Solutions',
+      title: 'Products',
       icon: <Info className="w-6 h-6" />,
       links: [
+        { name: 'All Products', href: '/products' },
+        ...products.map((product) => ({ name: product.name, href: productHref(product) })),
         { name: 'Marketing & Engagement', href: '/solutions/marketing' },
         { name: 'Service & Help Desk', href: '/solutions/service' },
         { name: 'Operations & HR', href: '/solutions/operations' },

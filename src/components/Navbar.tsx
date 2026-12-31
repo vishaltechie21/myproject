@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, ArrowRight, Building2, HandCoins, Target, BarChart3, Settings, PhoneCall, Layout, Sparkles, Globe } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, Settings, PhoneCall, Layout, Sparkles, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import DemoModal from "./DemoModal";
+import { productHref, products } from "@/lib/products";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,24 +41,24 @@ const Navbar = () => {
   }, [lastScrollY, isOpen, isHydrated]);
 
   const megaMenus = {
-    solutions: {
-      items: [
-        { title: 'Real Estate CRM', desc: 'Manage projects, inventory & sales velocity.', icon: <Building2 className="w-6 h-6" />, href: '/services/crm' },
-        { title: 'Loan / DSA CRM', desc: 'Track loan leads, documents & payouts.', icon: <HandCoins className="w-6 h-6" />, href: '/services/crm' },
-        { title: 'Finance CRM', desc: 'Specialized for advisors and agents.', icon: <Target className="w-6 h-6" />, href: '/services/crm' },
-        { title: 'Meta Ads Sync', desc: '2-second lead capture from Meta ads.', icon: <BarChart3 className="w-6 h-6" />, href: '/solutions/marketing' },
-      ],
+    products: {
+      items: products.map((product) => ({
+        title: product.name,
+        desc: product.tagline,
+        icon: <product.icon className="w-6 h-6" />,
+        href: productHref(product),
+      })),
       more: [
+        { label: 'All Products', href: '/products' },
+        { label: 'Industries', href: '/solutions' },
         { label: 'Case Studies', href: '/blog' },
-        { label: 'Success Stories', href: '/about' },
-        { label: 'Security Protocols', href: '/security' },
-        { label: 'SaaS Logic', href: '/solutions' },
+        { label: 'Security', href: '/security' },
       ]
     },
     services: {
       items: [
         { title: 'Custom CRM Dev', desc: 'Bespoke logic tailored to your firm.', icon: <Settings className="w-6 h-6" />, href: '/services/crm' },
-        { title: 'Calling Systems', desc: 'IVR, Auto-dialer & Call tracking.', icon: <PhoneCall className="w-6 h-6" />, href: '/services/crm' },
+        { title: 'Calling Systems', desc: 'IVR, click-to-call & call recording.', icon: <PhoneCall className="w-6 h-6" />, href: '/services/crm' },
         { title: 'Websites & Hosting', desc: 'Institutional grade web identity.', icon: <Globe className="w-6 h-6" />, href: '/websites' },
         { title: 'Ad Management', desc: 'Meta & Google ads for lead gen.', icon: <Layout className="w-6 h-6" />, href: '/solutions/marketing' },
         { title: 'Strategic Audit', desc: 'Operational velocity consultancy.', icon: <Sparkles className="w-6 h-6" />, href: '/about' },
@@ -91,17 +92,17 @@ const Navbar = () => {
               <div className="hidden lg:flex items-center space-x-10">
                 <Link href="/" className={`text-[10px] font-black uppercase tracking-widest transition-colors ${pathname === '/' ? 'text-success' : 'text-slate-500 hover:text-success'}`}>Home</Link>
                 
-                {/* Solutions Dropdown */}
+                {/* Products Dropdown */}
                 <div 
                   className="relative group h-24 flex items-center"
-                  onMouseEnter={() => setActiveMenu('solutions')}
+                  onMouseEnter={() => setActiveMenu('products')}
                   onMouseLeave={() => setActiveMenu(null)}
                 >
-                  <button className={`text-[10px] font-black uppercase tracking-widest flex items-center gap-1 transition-colors ${activeMenu === 'solutions' ? 'text-success' : 'text-slate-500 hover:text-success'}`}>
-                    Solutions <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${activeMenu === 'solutions' ? 'rotate-180' : ''}`} />
+                  <button className={`text-[10px] font-black uppercase tracking-widest flex items-center gap-1 transition-colors ${activeMenu === 'products' ? 'text-success' : 'text-slate-500 hover:text-success'}`}>
+                    Products <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${activeMenu === 'products' ? 'rotate-180' : ''}`} />
                   </button>
                   <AnimatePresence>
-                    {activeMenu === 'solutions' && (
+                    {activeMenu === 'products' && (
                       <motion.div 
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -109,8 +110,8 @@ const Navbar = () => {
                         className="absolute top-24 left-[-100px] w-[650px] bg-white border border-slate-100 shadow-2xl rounded-[2.5rem] overflow-hidden flex"
                       >
                          <div className="flex-1 p-10 grid grid-cols-2 gap-8">
-                            <div className="col-span-2 text-[9px] font-black tracking-[0.4em] text-success uppercase mb-2">Architectural Logic</div>
-                            {megaMenus.solutions.items.map((item, i) => (
+                            <div className="col-span-2 text-[9px] font-black tracking-[0.4em] text-success uppercase mb-2">Our Modules</div>
+                            {megaMenus.products.items.map((item, i) => (
                               <Link key={i} href={item.href} className="group/item flex items-start gap-4 p-4 rounded-3xl hover:bg-slate-50 transition-colors">
                                  <div className="w-12 h-12 rounded-xl bg-success/5 text-success flex items-center justify-center shrink-0 border border-success/10 group-hover/item:bg-success group-hover/item:text-white transition-all">
                                     {item.icon}
@@ -125,7 +126,7 @@ const Navbar = () => {
                          <div className="w-[200px] bg-slate-50/50 border-l border-slate-100 p-10">
                             <div className="text-[9px] font-black tracking-[0.4em] text-slate-400 uppercase mb-8">More...</div>
                             <ul className="space-y-6">
-                               {megaMenus.solutions.more.map((m, i) => (
+                               {megaMenus.products.more.map((m, i) => (
                                  <li key={i}>
                                     <Link href={m.href} className="text-[10px] font-black text-slate-950 uppercase tracking-widest hover:text-success hover:translate-x-1 block transition-all">
                                        {m.label} <ArrowRight className="inline w-2.5 h-2.5 ml-1" />
@@ -226,15 +227,31 @@ const Navbar = () => {
               className="absolute top-24 left-0 w-full bg-white border-b border-slate-100 lg:hidden overflow-hidden shadow-2xl"
             >
               <div className="p-8 space-y-6 max-h-[80vh] overflow-y-auto">
-                 {['Home', 'Solutions', 'Services', 'Pricing', 'Blog', 'Contact'].map((label) => (
-                   <Link 
-                     key={label}
-                     href={label === 'Home' ? '/' : `/${label.toLowerCase()}`}
-                     className="block text-2xl font-black text-slate-950 uppercase italic tracking-tighter"
-                     onClick={() => setIsOpen(false)}
-                   >
-                     {label}
-                   </Link>
+                 {['Home', 'Products', 'Services', 'Pricing', 'Blog', 'Contact'].map((label) => (
+                   <React.Fragment key={label}>
+                     <Link 
+                       href={label === 'Home' ? '/' : `/${label.toLowerCase()}`}
+                       className="block text-2xl font-black text-slate-950 uppercase italic tracking-tighter"
+                       onClick={() => setIsOpen(false)}
+                     >
+                       {label}
+                     </Link>
+                     {label === 'Products' && (
+                       <ul className="space-y-1 border-l-2 border-success/20 pl-5">
+                         {products.map((product) => (
+                           <li key={product.slug}>
+                             <Link
+                               href={productHref(product)}
+                               className="block py-2 text-base font-bold text-slate-600 hover:text-success"
+                               onClick={() => setIsOpen(false)}
+                             >
+                               {product.name}
+                             </Link>
+                           </li>
+                         ))}
+                       </ul>
+                     )}
+                   </React.Fragment>
                  ))}
                  <div className="pt-8 border-t border-slate-100 space-y-6">
                     <button

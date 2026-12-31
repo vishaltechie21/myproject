@@ -1,5 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
+import { productHref, products } from '@/lib/products';
+import { siteConfig } from '@/lib/site';
 import { Rocket, Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
@@ -17,13 +19,17 @@ const Footer = () => {
       ],
     },
     {
-      title: 'Services & Solutions',
+      title: 'Products',
+      links: products.map((product) => ({ label: product.name, href: productHref(product) })),
+    },
+    {
+      title: 'Services',
       links: [
         { label: 'CRM Development', href: '/services/crm' },
         { label: 'Mobile Apps', href: '/services/mobile' },
         { label: 'Web Development', href: '/services/web' },
         { label: 'UI/UX Design', href: '/services/uiux' },
-        { label: 'System Solutions', href: '/solutions' },
+        { label: 'Industry Solutions', href: '/solutions' },
       ],
     },
   ];
@@ -37,7 +43,7 @@ const Footer = () => {
   return (
     <footer className="bg-slate-50 border-t border-success/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12">
           {/* Brand Info */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
@@ -93,15 +99,15 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <Mail className="w-5 h-5 text-success flex-shrink-0" />
-                <span>contact@vishray.com</span>
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-success">{siteConfig.contact.email}</a>
               </li>
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <Phone className="w-5 h-5 text-success flex-shrink-0" />
-                <span>+91 123 456 7890</span>
+                <span>{siteConfig.contact.phone}</span>
               </li>
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <MapPin className="w-5 h-5 text-success flex-shrink-0" />
-                <span>123 Tech Square, Smart City, India</span>
+                <span>{siteConfig.contact.address}</span>
               </li>
             </ul>
           </div>

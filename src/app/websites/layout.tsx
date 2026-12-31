@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Managed SaaS Website Development",
-  description: "Get institutional-grade, high-velocity websites designed for Real Estate developers and DSA finance partners. Includes sub-second rendering, built-in SEO protocols, and 99.9% uptime managed hosting.",
+  description: "Get institutional-grade, high-velocity websites designed for real estate developers, hospitals and growing businesses. Includes sub-second rendering, built-in SEO protocols, and 99.9% uptime managed hosting.",
   alternates: {
     canonical: "https://vishray.me/websites",
   },
   openGraph: {
     title: "Managed SaaS Website Development | Vishray Technologies",
-    description: "Get institutional-grade, high-velocity websites designed for Real Estate developers and DSA finance partners. Includes sub-second rendering, built-in SEO protocols, and 99.9% uptime managed hosting.",
+    description: "Get institutional-grade, high-velocity websites designed for real estate developers, hospitals and growing businesses. Includes sub-second rendering, built-in SEO protocols, and 99.9% uptime managed hosting.",
     url: "https://vishray.me/websites",
   },
 };
@@ -47,7 +47,7 @@ export default function WebsitesLayout({
       "name": "Vishray Technologies",
       "logo": "https://vishray.me/icon.png"
     },
-    "description": "Premium managed website creation and deployment with blazing fast load times and optimized lead forms for DSA and Real Estate firms.",
+    "description": "Premium managed website creation and deployment with blazing fast load times and optimized lead forms for real estate firms, hospitals and other businesses.",
     "areaServed": "Worldwide"
   };
 

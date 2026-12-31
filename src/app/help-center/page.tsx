@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Search, HelpCircle, FileText, MessageCircle, Phone, Book, Zap, ArrowRight, ShieldCheck, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -20,9 +21,9 @@ const categories = [
 
 const faqs = [
   { q: "How fast is the Meta Ads lead capture?", a: "Our sync protocol captures and injects leads into your CRM cluster in sub-2 seconds, ensuring zero lead leakage." },
-  { q: "Can I migrate existing DSA data?", a: "Yes, our institutional migration bridge supports bulk imports from CSV, Excel, and legacy Zoho/Salesforce exports." },
+  { q: "Can I import my existing leads?", a: "Yes. You can import leads in bulk from an Excel or CSV file." },
   { q: "Does Vishray provide managed hosting?", a: "Absolutely. All 'Website Development' clients get managed institutional-grade hosting included with their SLA." },
-  { q: "Is the Auto-Dialer integrated?", a: "Yes, our 'Calling System' module includes a natively integrated auto-dialer with IVR and recording capabilities." }
+  { q: "Can I make calls from the CRM?", a: "Yes. The CRM connects to calling platforms for click-to-call, IVR and call recording." }
 ];
 
 export default function HelpCenter() {
@@ -120,17 +121,17 @@ export default function HelpCenter() {
                 <MessageCircle className="w-16 h-16 text-success mb-8 group-hover:scale-110 transition-transform" />
                 <h3 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter mb-4">Direct Live Audit</h3>
                 <p className="text-slate-500 font-medium italic mb-10">Connect with an operational expert for sub-second responses.</p>
-                <button className="bg-success text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-transform flex items-center gap-3">
+                <Link href="/contact" className="bg-success text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:scale-105 transition-transform flex items-center gap-3">
                    Connect Now <ArrowRight className="w-4 h-4" />
-                </button>
+                </Link>
             </div>
             <div className="bg-slate-50 p-14 rounded-[4rem] group hover:bg-white hover:shadow-2xl transition-all border border-slate-100 items-center justify-center flex flex-col text-center">
                 <Mail className="w-16 h-16 text-success mb-8 group-hover:scale-110 transition-transform" />
                 <h3 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter mb-4">Email Protocol</h3>
                 <p className="text-slate-500 font-medium italic mb-10">Submit a ticket for complex institutional configurations.</p>
-                <button className="border-2 border-slate-200 text-slate-950 px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-3">
+                <a href={`mailto:${siteConfig.contact.email}`} className="border-2 border-slate-200 text-slate-950 px-10 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center gap-3">
                    Get Support <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
             </div>
          </div>
       </section>
