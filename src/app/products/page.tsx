@@ -12,7 +12,7 @@ export const metadata = pageMeta("All modules", siteConfig.description, "/produc
 export default function ProductsPage() {
   return (
     <>
-      <PageHeader title="Five modules. Take the ones you need." lead="Each module works on its own. CRM, HRMS and Hospital can also post their entries to Accounts.">
+      <PageHeader title="Five modules. Take the ones you need." lead="Each module works on its own. Hospital, HRMS and CRM can also post their entries to Accounts.">
         <DemoButton />
         <Link href="/demo" className="btn-secondary">Watch the videos</Link>
       </PageHeader>

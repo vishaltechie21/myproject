@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: "Vishray ERP: CRM, HRMS, Hospital, Factory and Accounts software", template: "%s | Vishray ERP" },
+  title: { default: "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software", template: "%s | Vishray ERP" },
   description: siteConfig.description,
   manifest: "/manifest.json",
   icons: {

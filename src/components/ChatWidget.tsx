@@ -9,7 +9,7 @@ type Message = ChatReply & { role: "user" | "assistant" };
 
 const greeting: Message = {
   role: "assistant",
-  content: "Hello. Ask about any module: CRM, HRMS, Hospital, Factory or Accounts.",
+  content: "Hello. Ask about any module: Hospital, HRMS, Factory, CRM or Accounts.",
 };
 
 export default function ChatWidget() {

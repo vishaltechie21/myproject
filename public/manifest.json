@@ -1,7 +1,7 @@
 {
   "name": "Vishray ERP",
   "short_name": "Vishray",
-  "description": "Vishray ERP: CRM, HRMS, Hospital, Factory and Accounts software.",
+  "description": "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
