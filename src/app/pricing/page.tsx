@@ -3,18 +3,12 @@ import { Check } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import DemoButton from "@/components/DemoButton";
 import PageHeader from "@/components/PageHeader";
-import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
+import { crmPlans, extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Pricing", "Monthly prices for Vishray ERP: Hospital, HRMS, Factory, Real Estate CRM and Accounts, with extra users at ₹45 each.", "/pricing");
+export const metadata = pageMeta("ERP Software Price in India, per Month", "Hospital ₹3,999, HRMS ₹1,995, Factory ₹6,666, Real Estate CRM from ₹1,499 and Accounts ₹1,199 per month. Extra users ₹45 each. GST extra.", "/pricing");
 
 const mainModules = products.filter((product) => ["hospital", "hrms", "factory"].includes(product.slug));
-
-const crmPlans = [
-  { name: "Starter", price: rupees(products.find((product) => product.slug === "crm")!.price.perMonth), text: "For agents and single-project builders.", features: ["5 users included", "Lead management", "Click-to-call", "WhatsApp", `${rupees(extraUserPrice)} per month for each extra user`], cta: "Start with Starter" },
-  { name: "Professional", price: "₹4,999", text: "For sales teams with several projects.", features: ["Unlimited users", "Lead scoring", "Call recording and call reports", "Meta Ads leads", "Unit inventory"], cta: "Start with Professional" },
-  { name: "Enterprise", price: "Custom", text: "For large companies with their own needs.", features: ["Multiple projects", "Custom integrations", "Your own branding", "Dedicated relationship manager"], cta: "Ask for a quote" },
-];
 
 const cardGrid = "mt-10 grid overflow-hidden rounded-xl border border-line bg-white md:grid-cols-3 md:divide-x md:divide-line";
 const card = "flex flex-col border-b border-line p-7 last:border-b-0 md:border-b-0 lg:p-9";
@@ -44,7 +38,7 @@ export default function PricingPage() {
   const accounts = products.find((product) => product.slug === "accounts")!;
   return (
     <>
-      <PageHeader title="Pricing" lead={`Pay only for the modules you use. On any module, each extra user is ${rupees(extraUserPrice)} per month. Prices do not include GST.`} />
+      <PageHeader title="ERP software pricing" lead={`Pay only for the modules you use. On any module, each extra user is ${rupees(extraUserPrice)} per month. Prices do not include GST.`} />
 
       <section className="wrap py-16 lg:py-20">
         <h2 className="h-section">Hospital, HRMS and Factory</h2>
@@ -62,7 +56,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-paper">
+      <section id="crm" className="border-t border-line bg-paper">
         <div className="wrap py-16 lg:py-20">
           <h2 className="h-section">Real Estate CRM</h2>
           <div className={cardGrid}>

@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import { enquiryApp, enquiryUrl } from "@/lib/contact";
 import { pageMeta, siteConfig } from "@/lib/site";
 
-export const metadata = pageMeta("Help", "Answers to common questions about Vishray ERP, and how to reach our team.", "/help-center");
+export const metadata = pageMeta("Help and Common Questions", "Answers to common questions about Vishray ERP, and how to reach our team.", "/help-center");
 
 const faqs: FaqItem[] = [
   { question: "Where do my staff learn the software?", answer: "HRMS, Hospital and Factory have video lessons inside the software, made on the real screens. For the other modules, ask us to show your team." },

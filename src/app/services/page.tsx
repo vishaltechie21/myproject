@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import { serviceHref, services } from "@/lib/services";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Websites and mobile apps", "Website design and hosting, mobile apps, UI/UX design and custom CRM development from Vishray Technologies.", "/services");
+export const metadata = pageMeta("Website and App Development in Meerut", "Website design and hosting, Android and iPhone apps, UI/UX design and custom CRM development from Vishray Technologies, Meerut.", "/services");
 
 export default function ServicesPage() {
   return (

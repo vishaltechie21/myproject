@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { productHref, products } from "@/lib/products";
 import { serviceHref, services } from "@/lib/services";
-import { blogPosts, siteConfig } from "@/lib/site";
+import { blogPosts } from "@/lib/blog";
+import { siteConfig } from "@/lib/site";
+import { solutionHref, solutions } from "@/lib/solutions";
 
 export const revalidate = 3600;
 
@@ -16,6 +18,7 @@ const staticRoutes = [
   "/services",
   ...services.map(serviceHref),
   "/solutions",
+  ...solutions.map(solutionHref),
   "/help-center",
   "/privacy",
   "/terms",
@@ -23,16 +26,13 @@ const staticRoutes = [
   "/cookie-policy",
   "/disclaimer",
   "/demo",
-  "/sitemap",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
-  const now = new Date();
 
   const coreUrls: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
     changeFrequency: route === "" ? "daily" : "weekly",
     priority: route === "" ? 1 : 0.7,
   }));

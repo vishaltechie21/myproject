@@ -1,4 +1,5 @@
 import { BedDouble, Building2, Calculator, Factory, Users, type LucideIcon } from "lucide-react";
+import type { ContentSection } from "./content";
 
 export type ProductMenu = {
   title: string;
@@ -19,10 +20,14 @@ export type Product = {
   /** The module's menus, as they appear in the software. */
   menus: ProductMenu[];
   worksWith: string;
+  /** What people type into Google: the page title, main heading and search description. If a price changes, change it here too. */
+  seo: { title: string; heading: string; description: string };
   /** Entry price in rupees per month, before GST, and what it covers. */
   price: { perMonth: number; includes: string };
-  /** A short narrated tour recorded on the real screens. */
-  video: { src: string; poster: string; seconds: number };
+  /** Longer answers to what buyers search for. */
+  topics: ContentSection[];
+  /** A short narrated tour recorded on the real screens. `alt` describes the poster. */
+  video: { src: string; poster: string; seconds: number; alt: string };
   /** Real screens of the software, filled with demo data. The first one is the cover. */
   shots: ProductShot[];
 };
@@ -38,8 +43,15 @@ export const extraUserPrice = 45;
 
 export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
+/** The CRM is sold in plans. The pricing page and the CRM page both read this. */
+export const crmPlans = [
+  { name: "Starter", price: rupees(1499), text: "For agents and single-project builders.", features: ["5 users included", "Lead management", "Click-to-call", "WhatsApp", `${rupees(extraUserPrice)} per month for each extra user`], cta: "Start with Starter" },
+  { name: "Professional", price: rupees(4999), text: "For sales teams with several projects.", features: ["Unlimited users", "Lead scoring", "Call recording and call reports", "Meta Ads leads", "Unit inventory"], cta: "Start with Professional" },
+  { name: "Enterprise", price: "Custom", text: "For large companies with their own needs.", features: ["Multiple projects", "Custom integrations", "Your own branding", "Dedicated relationship manager"], cta: "Ask for a quote" },
+];
+
 const shot = (name: string, title: string, text: string): ProductShot => ({ src: `/screens/${name}.webp`, title, text });
-const video = (name: string, seconds: number) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, seconds });
+const video = (name: string, seconds: number, alt: string) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, seconds, alt });
 
 /**
  * The modules of the Vishray software. The navbar, home page, footer, sitemap
@@ -49,6 +61,11 @@ const video = (name: string, seconds: number) => ({ src: `/videos/${name}.mp4`, 
 export const products: Product[] = [
   {
     slug: "hospital",
+    seo: {
+      title: "Hospital Management Software in India",
+      heading: "Hospital Management Software",
+      description: "OPD, IPD, bed board, lab, pharmacy and GST billing on one patient record. Hospital software at ₹3,999 per month for 15 users. Book a free demo.",
+    },
     name: "Hospital Management",
     shortName: "Hospital",
     audience: "Hospitals, clinics, labs and pharmacies",
@@ -68,7 +85,30 @@ export const products: Product[] = [
     ],
     worksWith: "Daily revenue, TPA claims and doctor payouts can be posted to Accounts.",
     price: { perMonth: 3999, includes: "15 users" },
-    video: video("hospital", 38),
+    topics: [
+      {
+        title: "A live bed board for every ward",
+        text: [
+          "The bed board shows each bed by ward: general, ICU, maternity, private or any ward you add. Green is free, red is occupied, yellow is reserved and grey is out of service. An occupied bed shows the patient's name.",
+          "The front desk can answer \"is a bed free?\" without calling the ward. When a patient is admitted, moved or discharged, the board changes with it.",
+        ],
+      },
+      {
+        id: "doctor-payouts",
+        title: "Visiting doctor payouts with TDS",
+        text: [
+          "With the Accounts module, you can pay visiting and consultant doctors from a list. It shows what was billed under each doctor's name, what has been paid so far, and whether the yearly TDS limit has been crossed.",
+          "Enter the fee and the software takes off TDS under Section 194J, 10% unless you change it. It posts the fee, the TDS to deposit and the net payment as one voucher.",
+        ],
+        example: {
+          title: "One payment to a visiting doctor", isSum: true,
+          rows: [["Professional fee", "₹80,000"], ["TDS at 10%", "₹8,000"], ["Paid to the doctor", "₹72,000"]],
+          note: "TDS applies when fees to one doctor cross ₹50,000 in the year. From 1 April 2026 this rule is in Section 393 of the Income-tax Act, 2025. Confirm the rate with your chartered accountant.",
+        },
+        link: { label: "See the Accounts module", href: "/products/accounts" },
+      },
+    ],
+    video: video("hospital", 38, "Hospital bed board with free, occupied and reserved beds in each ward"),
     shots: [
       shot("hospital-beds", "A live bed board", "Green is free, red is occupied, yellow is reserved. See every ward without walking to it."),
       shot("hospital-billing", "A fast pharmacy counter", "Scan or type a medicine, take cash, card or UPI, and print the bill or send it on WhatsApp."),
@@ -80,6 +120,11 @@ export const products: Product[] = [
   },
   {
     slug: "hrms",
+    seo: {
+      title: "HRMS & Payroll Software with PF, ESI",
+      heading: "HRMS & Payroll Software",
+      description: "Attendance, leave, payslips, Form 16 and PF, ESI and PT reports in one HRMS. ₹1,995 per month for 50 employees, GST extra. Book a free demo.",
+    },
     name: "HRMS & Payroll",
     shortName: "HRMS",
     audience: "HR and payroll teams",
@@ -103,7 +148,31 @@ export const products: Product[] = [
     ],
     worksWith: "Payroll, statutory dues and staff advances can be posted to Accounts.",
     price: { perMonth: 1995, includes: "50 employees" },
-    video: video("hrms", 48),
+    topics: [
+      {
+        title: "Payroll for 50 employees",
+        text: ["The monthly price covers 50 employees, not 50 office logins. Every one of them gets a login for attendance, leave and payslips. If you grow, you pay only for the extra people."],
+        example: {
+          title: "What you pay per month, before GST",
+          rows: [["Up to 50 employees", "₹1,995"], ["60 employees (10 extra x ₹45)", "₹2,445"], ["100 employees (50 extra x ₹45)", "₹4,245"]],
+        },
+        link: { label: "All prices", href: "/pricing" },
+      },
+      {
+        title: "Salary goes to the accounts without typing it again",
+        text: [
+          "When the salary for the month is approved in HRMS, it appears in the Accounts module. The accountant opens a preview, sees gross salary, PF, ESI, TDS and net pay as debit and credit lines, and posts it. The employer's share is posted as its own entry.",
+          "You need both modules for this. HRMS also works on its own.",
+        ],
+        link: { label: "See the Accounts module", href: "/products/accounts" },
+      },
+      {
+        title: "Payroll software from Meerut",
+        text: ["Vishray Technologies is based in Modipuram, Meerut. If your office, school, hospital or factory is in or around the city, call +91 97609 10521 and tell us how many people you have and how you keep attendance today."],
+        link: { label: "Address and contact", href: "/contact" },
+      },
+    ],
+    video: video("hrms", 48, "Monthly attendance sheet with present, absent and leave marks for every employee"),
     shots: [
       shot("hrms-attendance", "The whole month on one sheet", "Present, absent, half day, leave and weekly off for every employee, in one view you can export to Excel."),
       shot("hrms-payslips", "Salary worked out, payslips ready", "Paid days, deductions and net pay for each person. Release payslips and download them as PDF."),
@@ -114,6 +183,11 @@ export const products: Product[] = [
   },
   {
     slug: "factory",
+    seo: {
+      title: "Footwear & Garment Factory ERP Software",
+      heading: "Factory Management Software",
+      description: "Work orders, material stock, job work challans, piece-rate wages and GST bills for footwear, garment and furniture units. ₹6,666 per month. Tally export.",
+    },
     name: "Factory Management",
     shortName: "Factory",
     audience: "Footwear, garment, furniture and electronics units",
@@ -132,7 +206,25 @@ export const products: Product[] = [
     ],
     worksWith: "Sales and purchase entries can be exported for Tally.",
     price: { perMonth: 6666, includes: "4 users" },
-    video: video("factory", 61),
+    topics: [
+      {
+        id: "job-work-challan",
+        title: "What is a job work challan, and how do you make one?",
+        text: [
+          "A job work challan is the delivery paper that goes with material or half-finished goods when you send them to someone else for work such as stitching, printing or polishing. The goods are still yours, so it is not a sale bill. GST rules ask for a numbered challan with the date, both parties, and what was sent.",
+          "Material should come back within one year, and machines within three years. If it does not, GST rules treat it as a sale from the day you sent it. Moulds, dies, jigs, fixtures and tools are outside this limit.",
+          "In the Factory module, you make the challan from the work order:",
+        ],
+        steps: [
+          "Click Send for job work, then choose the job worker and the stage.",
+          "The pieces are filled in by size. Add the material that goes with them.",
+          "Write the charge for each piece and the date the goods should be back. The date cannot be more than a year away.",
+          "Print the challan. It has the job worker's address and GSTIN, but not your customer's name.",
+          "When goods come back, receive them against the same challan. What is still outside stays on the list, and the charge to pay is worked out.",
+        ],
+      },
+    ],
+    video: video("factory", 61, "Factory work order showing pairs at each stage of work"),
     shots: [
       shot("factory-workorder", "See where every piece is", "Open a work order and see how many pieces are cut, stitched, finished or still waiting, size by size."),
       shot("factory-dashboard", "The floor at a glance", "Stock value, low material, open work orders, late orders and what is with job workers."),
@@ -144,6 +236,11 @@ export const products: Product[] = [
   },
   {
     slug: "crm",
+    seo: {
+      title: "Real Estate CRM Software for Builders",
+      heading: "Real Estate CRM Software",
+      description: "Collect leads from 99acres, Housing.com, Meta and Google Ads, follow up on WhatsApp, and track every deal to the booked unit. Plans from ₹1,499 per month.",
+    },
     name: "Real Estate CRM",
     shortName: "CRM",
     audience: "Builders, developers and channel partners",
@@ -166,7 +263,27 @@ export const products: Product[] = [
     ],
     worksWith: "Bookings, brokerage and refunds can be posted to Accounts.",
     price: { perMonth: 1499, includes: "5 users" },
-    video: video("crm", 44),
+    topics: [
+      {
+        title: "Unit inventory, tower by tower",
+        text: [
+          "Add a project with its towers and units. Each tower opens as a coloured chart: available, booked, on hold or registered. The totals beside it show how many of each are left.",
+          "Everyone sees the same chart, so two agents do not promise the same flat. When a deal is lost, the agent can ask for the unit to be released.",
+        ],
+      },
+      {
+        id: "plans",
+        title: "Which plan has which feature?",
+        text: ["This page shows the whole CRM. Some of it needs the Professional plan."],
+        list: [
+          `Starter, ${crmPlans[0].price} per month: lead management, click-to-call and WhatsApp, for 5 users.`,
+          `Professional, ${crmPlans[1].price} per month: unit inventory, Meta Ads leads, call recording, call reports and lead scoring, for unlimited users.`,
+          "Enterprise, custom price: multiple projects, custom integrations and your own branding.",
+        ],
+        link: { label: "Compare the plans", href: "/pricing#crm" },
+      },
+    ],
+    video: video("crm", 44, "CRM lead list with the source, status and agent of each lead"),
     shots: [
       shot("crm-leads", "All your leads in one list", "See how many leads came from Meta, Google, Housing or your website, who is handling each one, and which have not been contacted yet."),
       shot("crm-units", "Every unit, by colour", "Open a tower and see which units are available, booked, on hold or registered. Your sales team stops asking the office."),
@@ -178,6 +295,11 @@ export const products: Product[] = [
   },
   {
     slug: "accounts",
+    seo: {
+      title: "Accounting Software with RERA Escrow",
+      heading: "Accounting Software",
+      description: "Vouchers, invoices, trial balance, P&L and balance sheet, with RERA 70/30 escrow for builders and payroll posting from HRMS. ₹1,199 per month for 5 users.",
+    },
     name: "Accounts",
     shortName: "Accounts",
     audience: "Accounts and finance teams",
@@ -196,7 +318,26 @@ export const products: Product[] = [
     ],
     worksWith: "Takes entries from Hospital, HRMS and CRM.",
     price: { perMonth: 1199, includes: "5 users" },
-    video: video("accounts", 35),
+    topics: [
+      {
+        id: "brokerage-tds",
+        title: "Brokerage bills with TDS under Section 194H",
+        text: [
+          "When you pay a channel partner, you deduct TDS from the commission. In the brokerage screen, enter the partner and the amount. The software adds GST, takes off 2% TDS and shows the amount to pay before you save. One voucher records the expense, the GST credit, the TDS to deposit and the amount owed to the partner.",
+        ],
+        example: {
+          title: "A brokerage bill of ₹1,00,000", isSum: true,
+          rows: [["Brokerage", "₹1,00,000"], ["GST at 18%", "₹18,000"], ["TDS at 2% of the brokerage", "₹2,000"], ["To pay the partner", "₹1,16,000"]],
+          note: "TDS applies when commission to one partner crosses ₹20,000 in the year, and you can switch it off for a bill below that. From 1 April 2026 this rule is in Section 393 of the Income-tax Act, 2025. Confirm the rate with your chartered accountant.",
+        },
+      },
+      {
+        title: "RERA 70/30 escrow for builders",
+        text: ["Post a buyer's payment and the software puts 70% in the escrow ledger and 30% in the free ledger, with the buyer's TDS shown separately. The escrow screen keeps both balances and the list of receipts."],
+        link: { label: "How it works, with an example", href: "/solutions/rera-escrow-accounting" },
+      },
+    ],
+    video: video("accounts", 35, "Accounts dashboard with bank balance, receivables, payables and recent vouchers"),
     shots: [
       shot("accounts-dashboard", "Your money on one screen", "Bank balance, money to receive, money to pay and profit, with a count of the entries each module has sent."),
       shot("accounts-rera", "RERA 70/30 escrow", "For builders: see the escrow and free balances, booking advances and TDS on each receipt."),

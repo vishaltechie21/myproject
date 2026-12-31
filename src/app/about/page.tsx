@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import Screen from "@/components/Screen";
 import { pageMeta, siteConfig } from "@/lib/site";
 
-export const metadata = pageMeta("About us", "Vishray Technologies makes Vishray ERP and builds websites and mobile apps for businesses in India.", "/about");
+export const metadata = pageMeta("About Vishray Technologies, Meerut", "Vishray Technologies is a software company in Meerut. We make Vishray ERP and build websites and mobile apps for businesses across India.", "/about");
 
 const beliefs = [
   { title: "Made for how work is done here", text: "GST bills, PF and ESI, RERA escrow, job work challans, WhatsApp and UPI are part of the screens, because they are part of the day." },

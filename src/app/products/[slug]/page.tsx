@@ -6,8 +6,11 @@ import CtaBand from "@/components/CtaBand";
 import DemoButton from "@/components/DemoButton";
 import ProductVideo from "@/components/ProductVideo";
 import Screen from "@/components/Screen";
+import SectionBody from "@/components/SectionBody";
+import { breadcrumbs, jsonLd } from "@/lib/content";
 import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { pageMeta, siteConfig } from "@/lib/site";
+import { solutionHref, solutionsFor } from "@/lib/solutions";
 
 export const dynamicParams = false;
 
@@ -19,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
   if (!product) return {};
-  return pageMeta(`${product.name} software`, product.description, productHref(product));
+  return pageMeta(product.seo.title, product.seo.description, productHref(product));
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -28,36 +31,59 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   if (!product) notFound();
 
   const [cover, ...otherShots] = product.shots;
-  const breadcrumbSchema = {
+  const pages = solutionsFor(product.slug);
+  const breadcrumbSchema = breadcrumbs(siteConfig.url, [
+    { name: "Home", path: "" },
+    { name: "Modules", path: "/products" },
+    { name: product.name, path: productHref(product) },
+  ]);
+
+  const softwareSchema = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.url },
-      { "@type": "ListItem", position: 2, name: "Modules", item: `${siteConfig.url}/products` },
-      { "@type": "ListItem", position: 3, name: product.name, item: `${siteConfig.url}${productHref(product)}` },
-    ],
+    "@type": "SoftwareApplication",
+    name: `Vishray ERP: ${product.name}`,
+    description: product.seo.description,
+    url: `${siteConfig.url}${productHref(product)}`,
+    image: `${siteConfig.url}${cover.src}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web browser",
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    offers: {
+      "@type": "Offer",
+      price: product.price.perMonth,
+      priceCurrency: "INR",
+      url: `${siteConfig.url}/pricing`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: product.price.perMonth,
+        priceCurrency: "INR",
+        unitCode: "MON",
+        valueAddedTaxIncluded: false,
+      },
+    },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([breadcrumbSchema, softwareSchema])} />
 
       <section className="border-b border-line bg-paper">
         <div className="wrap grid gap-10 py-14 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14 lg:py-20">
           <div>
-            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{product.name}</h1>
+            <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{product.seo.heading}</h1>
             <p className="mt-4 text-xl font-medium leading-snug">{product.tagline}</p>
             <p className="mt-4 leading-relaxed text-muted">{product.description}</p>
             <p className="mt-5">
               <span className="font-medium">{rupees(product.price.perMonth)} per month</span>{" "}
               <span className="text-muted">for {product.price.includes}, then {rupees(extraUserPrice)} for each extra {product.slug === "hrms" ? "employee" : "user"}. GST extra.</span>
+              {product.slug === "crm" && <> <Link href="#plans" className="link">Unit inventory and some other features need the Professional plan</Link></>}
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <DemoButton interest={product.name} />
               <Link href="/pricing" className="btn-secondary">Pricing</Link>
             </div>
           </div>
-          <ProductVideo video={product.video} title={`${product.name} in ${product.video.seconds} seconds`} />
+          <ProductVideo video={product.video} title={`${product.name} in ${product.video.seconds} seconds`} eager />
         </div>
       </section>
 
@@ -105,6 +131,29 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <p className="mt-12 rounded-lg bg-brand-soft px-5 py-4 font-medium text-brand-dark">{product.worksWith}</p>
         </div>
       </section>
+
+      <div className="wrap divide-y divide-line border-b border-line">
+        {product.topics.map((topic) => (
+          <section key={topic.title} id={topic.id} className="grid gap-6 py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+            <h2 className="text-balance text-3xl font-semibold tracking-tight">{topic.title}</h2>
+            <SectionBody section={topic} />
+          </section>
+        ))}
+        {pages.length > 0 && (
+          <section className="grid gap-6 py-14 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+            <h2 className="text-balance text-3xl font-semibold tracking-tight">Read more</h2>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {pages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={solutionHref(page)} className="block h-full rounded-lg border border-line p-5 transition-colors hover:border-brand">
+                    <span className="font-medium">{page.seo.heading}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
 
       <section className="wrap py-14">
         <h2 className="text-2xl font-semibold tracking-tight">Other modules</h2>

@@ -1,22 +1,20 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import { blogPosts, pageMeta } from "@/lib/site";
+import { blogPosts, formatDate, readingTime } from "@/lib/blog";
+import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("Blog", "Short articles on lead follow-up, websites and office work from the Vishray team.", "/blog");
-
-const formatDate = (value: string) =>
-  new Date(value).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const metadata = pageMeta("Blog on CRM, Websites and Accounts", "Practical articles on real estate lead follow-up, faster websites and finance work from the team that builds Vishray ERP.", "/blog");
 
 export default function BlogIndexPage() {
   return (
     <>
-      <PageHeader title="Blog" lead="Short articles on sales follow-up, websites and office work." />
+      <PageHeader title="Blog" lead="Practical articles on sales follow-up, websites and accounts work." />
       <section className="wrap divide-y divide-line py-8 lg:py-12">
         {blogPosts.map((post) => (
           <article key={post.slug} className="grid gap-3 py-9 md:grid-cols-[12rem_1fr] md:gap-10">
             <p className="text-muted">
-              {formatDate(post.date)}
-              <span className="block">{post.readTime}</span>
+              {formatDate(post.updatedAt ?? post.date)}
+              <span className="block">{readingTime(post)}</span>
             </p>
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">

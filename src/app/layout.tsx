@@ -19,13 +19,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software", template: "%s | Vishray ERP" },
+  title: { default: "ERP Software for Hospitals, Factories & Builders | Vishray", template: "%s | Vishray ERP" },
   description: siteConfig.description,
   manifest: "/manifest.json",
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     shortcut: ["/favicon.svg"],
-    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
 };
 
