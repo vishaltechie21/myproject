@@ -22,9 +22,9 @@ export const siteConfig = {
   description:
     "Vishray ERP is business software with five modules: Real Estate CRM, HRMS & Payroll, Hospital, Factory and Accounts. Vishray Technologies also builds websites and mobile apps.",
   contact: {
-    email: "vishraytechnoloy@gmail.com",
+    email: "vishraytechnology@gmail.com",
     phone: "+91 97609 10521",
-    address: "123 Tech Square, Smart City, India",
+    address: "145 P Pocket, Pallavpuram Phase 2, Modipuram, Meerut, Uttar Pradesh, India",
     /** Country code and number, digits only (e.g. 91 then 10 digits). Leave empty to send enquiries by email. */
     whatsapp: "919760910521",
   },

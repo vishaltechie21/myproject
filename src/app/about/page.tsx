@@ -42,7 +42,7 @@ export default function AboutPage() {
             ))}
           </dl>
           <p className="mt-12 flex items-center gap-4 text-muted">
-            <Image src="/vishray-mark.png" alt="" width={40} height={35} /> {siteConfig.name}, India
+            <Image src="/vishray-mark.png" alt="" width={40} height={35} /> {siteConfig.name}, Meerut, Uttar Pradesh
           </p>
         </div>
       </section>
