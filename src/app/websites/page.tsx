@@ -54,14 +54,14 @@ export default function WebsitesPage() {
       tag: "Institutional"
     },
     {
-      title: "DSA / Loan Portals",
-      desc: "Lead capture focused landing pages for loan agents with EMI calculators.",
+      title: "Hospital & Clinic Websites",
+      desc: "Websites for hospitals and clinics with departments, doctors and enquiry forms.",
       image: "/assets/blog-automation.png",
-      tag: "Sales Focused"
+      tag: "Healthcare"
     },
     {
       title: "Corporate Websites",
-      desc: "Premium identity for finance firms and agencies with operational clarity.",
+      desc: "Premium identity for companies and agencies with operational clarity.",
       image: "/assets/blog-web-speed.png",
       tag: "Identity"
     }
@@ -99,7 +99,7 @@ export default function WebsitesPage() {
                 transition={{ delay: 0.2 }}
                 className="text-slate-500 text-lg md:text-2xl font-medium italic leading-relaxed mb-14 max-w-xl"
               >
-                 We build and host high-fidelity websites for Real Estate and Finance firms. Institutional grade performance with zero maintenance on your side.
+                 We build and host high-fidelity websites for real estate firms, hospitals and growing businesses. Institutional grade performance with zero maintenance on your side.
               </motion.p>
 
               <div className="flex flex-col sm:flex-row gap-6">

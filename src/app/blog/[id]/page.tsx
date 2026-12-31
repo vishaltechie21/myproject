@@ -30,12 +30,10 @@ const toSlug = (value: string) =>
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-");
 
-const readStoredPosts = (): BlogRecord[] => {
-  if (typeof window === "undefined") {
-    return [];
-  }
+// The snapshot is the raw string: a new array on every read would re-render forever.
+const readStoredBlogs = () => localStorage.getItem("vishray_blogs");
 
-  const raw = localStorage.getItem("vishray_blogs");
+const parseStoredPosts = (raw: string | null): BlogRecord[] => {
   if (!raw) {
     return [];
   }
@@ -86,8 +84,8 @@ export default function BlogDetailPage() {
   const params = useParams<{ id: string }>();
   const routeParam = decodeURIComponent(params.id || "");
 
-  const localPosts = useSyncExternalStore(subscribeToBlogStore, readStoredPosts, () => []);
-  const allPosts: BlogRecord[] = [...localPosts, ...blogPosts];
+  const storedBlogs = useSyncExternalStore(subscribeToBlogStore, readStoredBlogs, () => null);
+  const allPosts: BlogRecord[] = [...parseStoredPosts(storedBlogs), ...blogPosts];
 
   const post = allPosts.find(
     (item) => item.slug === routeParam || item.id === routeParam

@@ -14,13 +14,13 @@ export default function Pricing() {
       price: "₹1,499",
       desc: "Perfect for independent agents and single project builders.",
       icon: <Zap className="w-8 h-8" />,
-      features: ["Up to 5 Users", "Basic Lead Management", "Auto Dialer Integration", "WhatsApp Sync"],
+      features: ["Up to 5 Users", "Basic Lead Management", "Click-to-Call Integration", "WhatsApp Sync"],
       cta: "Get Started"
     },
     {
       name: "Professional CRM",
       price: "₹4,999",
-      desc: "The standard for high-performance Real Estate & Loan teams.",
+      desc: "The standard for high-performance real estate teams.",
       icon: <Rocket className="w-8 h-8" />,
       features: ["Unlimited Users", "Advanced Lead Scoring", "Call Recording & Analytics", "Meta Ads Sync", "Inventory Tracking"],
       cta: "Elite Choice",
@@ -29,7 +29,7 @@ export default function Pricing() {
     {
       name: "Enterprise Hub",
       price: "Custom",
-      desc: "Custom-built clusters for large-scale financial enterprises.",
+      desc: "Custom-built clusters for large enterprises.",
       icon: <Building2 className="w-8 h-8" />,
       features: ["Multi-Project Sync", "Custom Integrations", "Dedicated Relationship Manager", "Whitelabel Dashboard", "24/7 Strategic Support"],
       cta: "Contact Sales"
@@ -48,7 +48,7 @@ export default function Pricing() {
           <div className="flex flex-col items-center gap-6 mb-8">
             <h1 className="text-4xl md:text-7xl lg:text-9xl font-black text-slate-950 tracking-tighter leading-none italic uppercase">SaaS <span className="text-success underline decoration-4 decoration-success/20 underline-offset-8">Pricing.</span></h1>
             <p className="text-slate-500 text-lg md:text-2xl max-w-2xl font-medium italic leading-relaxed">
-              Transparent, scalable plans designed for Real Estate & Finance velocity.
+              Transparent, scalable plans for our Real Estate CRM. For HRMS, Hospital or Accounts, ask us for a quote.
             </p>
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Pricing() {
          <div className="absolute top-0 right-0 w-96 h-96 bg-success/10 rounded-full blur-3xl -z-10 group-hover:scale-110 transition-transform duration-1000" />
          <h2 className="text-4xl lg:text-6xl font-black text-white mb-8 italic uppercase tracking-tighter relative z-10">Scale Your Niche Today.</h2>
          <p className="text-slate-400 mb-12 max-w-xl mx-auto font-medium italic leading-relaxed relative z-10">
-            Request a personalized architectural logic audit for your Real Estate project or Loan DSA.
+            Request a personalized architectural logic audit for your business.
          </p>
          <button 
            onClick={() => setIsDemoOpen(true)}

@@ -6,6 +6,7 @@ import Hero from '@/components/Hero';
 import ChatWidget from '@/components/ChatWidget';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import DemoModal from '@/components/DemoModal';
+import LeadForm from '@/components/LeadForm';
 import { productHref, products } from '@/lib/products';
 
 const portalTypes = [
@@ -132,7 +133,7 @@ export default function HomeClient() {
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 mb-6">Deploy Vishray</p>
               <h2 className="text-4xl md:text-5xl font-black italic text-slate-950 mb-6 tracking-tighter">
-                बुक करें उप्ना <span className="text-emerald-600">फ्री</span> डेमा.
+                अपना <span className="text-emerald-600">फ्री</span> डेमो बुक करें.
               </h2>
               <p className="text-slate-600 text-base font-medium italic leading-relaxed mb-8 max-w-lg">
                 Deploy vishray logic today. Join 1.2k+ firms scaling their Real Estate assets with institutional velocity.
@@ -152,30 +153,7 @@ export default function HomeClient() {
               </div>
             </div>
             <div className="bg-slate-50 p-8 rounded-[2rem] border border-slate-100">
-              <div className="space-y-6">
-                <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Full Identity</label>
-                  <input type="text" placeholder="Agent Name" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:outline-none font-medium" />
-                </div>
-                <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Secure Link</label>
-                  <input type="tel" placeholder="Phone Number" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:outline-none font-medium" />
-                </div>
-                <div>
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 block mb-2">Sector Logic</label>
-                  <select className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:outline-none font-medium">
-                    <option>Business Type</option>
-                    <option>Real Estate</option>
-                    <option>Hospital / Clinic</option>
-                    <option>HR &amp; Payroll</option>
-                    <option>Loan Agent</option>
-                    <option>Finance</option>
-                  </select>
-                </div>
-                <button onClick={() => setIsDemoOpen(true)} className="w-full px-6 py-4 bg-emerald-600 text-white rounded-2xl font-black uppercase text-sm hover:scale-105 transition-all shadow-lg shadow-success/20">
-                  INITIATE AUDIT
-                </button>
-              </div>
+              <LeadForm />
             </div>
           </div>
         </div>

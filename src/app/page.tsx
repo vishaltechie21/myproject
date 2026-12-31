@@ -60,7 +60,7 @@ export default function Home() {
         "item": {
           "@type": "Service",
           "name": "CRM Development",
-          "description": "Custom CRM systems specialized for Real Estate and Finance sectors with automated lead capturing and calling integrations.",
+          "description": "Custom CRM systems for real estate businesses, with automated lead capturing and calling integrations.",
           "provider": {
             "@type": "Organization",
             "name": "Vishray Technologies"

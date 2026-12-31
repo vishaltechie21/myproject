@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { productHref, products } from '@/lib/products';
+import { siteConfig } from '@/lib/site';
 import { Rocket, Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
@@ -98,15 +99,15 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <Mail className="w-5 h-5 text-success flex-shrink-0" />
-                <span>contact@vishray.com</span>
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-success">{siteConfig.contact.email}</a>
               </li>
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <Phone className="w-5 h-5 text-success flex-shrink-0" />
-                <span>+91 123 456 7890</span>
+                <span>{siteConfig.contact.phone}</span>
               </li>
               <li className="flex items-start space-x-3 text-sm text-slate-600">
                 <MapPin className="w-5 h-5 text-success flex-shrink-0" />
-                <span>123 Tech Square, Smart City, India</span>
+                <span>{siteConfig.contact.address}</span>
               </li>
             </ul>
           </div>

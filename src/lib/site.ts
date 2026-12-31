@@ -18,6 +18,13 @@ export const siteConfig = {
   url: "https://vishray.me",
   description:
     "Vishray Technologies makes CRM, HRMS, Hospital Management and Accounts software, and builds websites and mobile apps.",
+  contact: {
+    email: "contact@vishray.com",
+    phone: "+91 123 456 7890",
+    address: "123 Tech Square, Smart City, India",
+    /** Country code and number, digits only (e.g. 91 then 10 digits). Leave empty to send enquiries by email. */
+    whatsapp: "",
+  },
 };
 
 export const blogPosts: BlogPost[] = [

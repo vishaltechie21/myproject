@@ -2,15 +2,16 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, Zap, Bot, User, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
+import Link from 'next/link';
+import { MessageSquare, X, Send, Bot, User, ArrowRight } from 'lucide-react';
+import { getChatReply, type ChatReply } from '@/lib/chatReplies';
 
 const ChatWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState([
-        { role: 'assistant', content: 'Welcome to Vishray Hub. I am your operational intelligence node. Ask me about our CRM, HRMS, Hospital or Accounts modules.' }
+    const [messages, setMessages] = useState<(ChatReply & { role: 'user' | 'assistant' })[]>([
+        { role: 'assistant', content: 'Welcome to Vishray. Ask me about our CRM, HRMS, Hospital or Accounts modules.' }
     ]);
     const [input, setInput] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -19,31 +20,13 @@ const ChatWidget = () => {
         }
     }, [messages]);
 
-    const handleSend = async (e: React.FormEvent) => {
+    const handleSend = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!input.trim() || isLoading) return;
+        const question = input.trim();
+        if (!question) return;
 
-        const userMessage = { role: 'user', content: input };
-        setMessages(prev => [...prev, userMessage]);
+        setMessages(prev => [...prev, { role: 'user', content: question }, { role: 'assistant', ...getChatReply(question) }]);
         setInput('');
-        setIsLoading(true);
-
-        try {
-            const res = await fetch('/api/chat', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ messages: [...messages, userMessage] }),
-            });
-            const data = await res.json();
-            if (data.message) {
-                setMessages(prev => [...prev, data.message]);
-            }
-        } catch (error) {
-            console.error('Chat Error:', error);
-            setMessages(prev => [...prev, { role: 'assistant', content: 'Operational logic oscillation. Please re-synchronize or try again.' }]);
-        } finally {
-            setIsLoading(false);
-        }
     };
 
     return (
@@ -54,7 +37,7 @@ const ChatWidget = () => {
                         initial={{ opacity: 0, y: 20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        className="absolute bottom-24 right-0 w-[450px] bg-white border border-slate-100 rounded-[2.5rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col h-[700px] max-h-[85vh] transition-all"
+                        className="absolute bottom-24 right-0 w-[450px] max-w-[calc(100vw-5rem)] bg-white border border-slate-100 rounded-[2.5rem] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col h-[700px] max-h-[85vh] transition-all"
                     >
                         {/* Compact Header */}
                         <div className="bg-slate-950 p-6 text-white relative shrink-0">
@@ -67,9 +50,9 @@ const ChatWidget = () => {
                                    <Bot className="w-5 h-5 text-white" />
                                 </div>
                                 <div>
-                                   <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none mb-1">Vishray Hub AI</h3>
+                                   <h3 className="text-lg font-black uppercase italic tracking-tighter leading-none mb-1">Vishray Assistant</h3>
                                    <div className="flex items-center gap-1.5 text-[7px] font-black uppercase tracking-[0.2em] text-success">
-                                      <div className="w-1 h-1 rounded-full bg-success animate-pulse" /> Operational Intelligence
+                                      <div className="w-1 h-1 rounded-full bg-success animate-pulse" /> Quick answers
                                    </div>
                                 </div>
                              </div>
@@ -89,21 +72,14 @@ const ChatWidget = () => {
                                     </div>
                                     <div className={`max-w-[85%] p-4 rounded-2xl text-[14px] font-semibold italic leading-relaxed ${m.role === 'user' ? 'bg-slate-50 border border-slate-100 text-slate-900 rounded-tr-none' : 'bg-success/5 border border-success/10 text-slate-800 rounded-tl-none ring-1 ring-success/5 shadow-sm'}`}>
                                         {m.content}
+                                        {m.link && (
+                                            <Link href={m.link.href} onClick={() => setIsOpen(false)} className="mt-3 flex items-center gap-2 font-bold text-success hover:underline">
+                                                {m.link.label} <ArrowRight className="w-4 h-4" />
+                                            </Link>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))}
-                            {isLoading && (
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
-                                   <div className="w-8 h-8 bg-success rounded-lg flex items-center justify-center shadow-lg shadow-success/20">
-                                      <Bot className="w-4 h-4 text-white animate-bounce" />
-                                   </div>
-                                   <div className="flex gap-1">
-                                      <div className="w-1.5 h-1.5 bg-success/30 rounded-full animate-bounce [animation-delay:-0.3s]" />
-                                      <div className="w-1.5 h-1.5 bg-success/30 rounded-full animate-bounce [animation-delay:-0.15s]" />
-                                      <div className="w-1.5 h-1.5 bg-success/30 rounded-full animate-bounce" />
-                                   </div>
-                                </motion.div>
-                            )}
                         </div>
 
                         {/* Refined Input Area */}
@@ -112,16 +88,12 @@ const ChatWidget = () => {
                                 <input 
                                    value={input} 
                                    onChange={(e) => setInput(e.target.value)} 
-                                   placeholder="Query vishray protocols..." 
+                                   placeholder="Ask about CRM, HRMS, Hospital..." 
                                    className="w-full bg-white border-2 border-slate-100 rounded-2xl px-6 py-4 text-[13px] font-black italic focus:outline-none focus:border-success transition-all pr-16 uppercase tracking-tight shadow-sm" 
                                 />
                                 <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-success text-white rounded-xl flex items-center justify-center shadow-lg shadow-success/20 hover:scale-105 active:scale-95 transition-all">
                                    <Send className="w-5 h-5" />
                                 </button>
-                             </div>
-                             <div className="mt-4 flex items-center justify-between text-[7px] font-black uppercase tracking-[0.3em] text-slate-400">
-                                <span className="flex items-center gap-1"><Zap className="w-2.5 h-2.5 text-success" /> Node V-v2 Master</span>
-                                <span className="flex items-center gap-1"><ShieldCheck className="w-2.5 h-2.5" /> Institutional Security Node</span>
                              </div>
                         </form>
                     </motion.div>
