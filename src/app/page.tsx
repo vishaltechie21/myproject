@@ -7,7 +7,7 @@ import LeadForm from "@/components/LeadForm";
 import ModuleTour from "@/components/ModuleTour";
 import ProductVideo from "@/components/ProductVideo";
 import Screen from "@/components/Screen";
-import { productHref, products } from "@/lib/products";
+import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { overviewVideo, pageMeta, siteConfig } from "@/lib/site";
 
 const title = "Vishray ERP: Hospital, HRMS, Factory, CRM and Accounts software";
@@ -30,7 +30,7 @@ const faqs: FaqItem[] = [
   { question: "Do I have to install anything?", answer: "No. Vishray ERP opens in a web browser, on a computer or a phone." },
   { question: "Can I control what each person sees?", answer: "Yes. Every staff member has a login, and you choose which screens and actions that person gets." },
   { question: "Can I bring in the lists I already have?", answer: "Leads can be imported into the CRM, and factory materials can be imported from Excel. Ask us about other lists on the demo call." },
-  { question: "What does it cost?", answer: <>Hospital, HRMS, Factory and Accounts are priced by quote. Real Estate CRM starts at ₹1,499 a month. <Link href="/pricing" className="link">See pricing</Link></> },
+  { question: "What does it cost?", answer: <>Every module has a monthly price. {products.map((product) => `${product.shortName} is ${rupees(product.price.perMonth)}`).join(", ")}. Each extra user is {rupees(extraUserPrice)} per month. GST is extra. <Link href="/pricing" className="link">See pricing</Link></> },
 ];
 
 export default function Home() {

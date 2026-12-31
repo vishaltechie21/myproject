@@ -19,6 +19,8 @@ export type Product = {
   /** The module's menus, as they appear in the software. */
   menus: ProductMenu[];
   worksWith: string;
+  /** Entry price in rupees per month, before GST, and what it covers. */
+  price: { perMonth: number; includes: string };
   /** A short narrated tour recorded on the real screens. */
   video: { src: string; poster: string; seconds: number };
   /** Real screens of the software, filled with demo data. The first one is the cover. */
@@ -30,6 +32,11 @@ export type ProductShot = {
   title: string;
   text: string;
 };
+
+/** Added to any module, per user per month. */
+export const extraUserPrice = 45;
+
+export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
 
 const shot = (name: string, title: string, text: string): ProductShot => ({ src: `/screens/${name}.webp`, title, text });
 const video = (name: string, seconds: number) => ({ src: `/videos/${name}.mp4`, poster: `/videos/${name}.webp`, seconds });
@@ -60,6 +67,7 @@ export const products: Product[] = [
       { title: "Doctors & Staff", items: ["Doctors and schedules", "Departments", "Staff logins"] },
     ],
     worksWith: "Daily revenue, TPA claims and doctor payouts can be posted to Accounts.",
+    price: { perMonth: 3999, includes: "15 users" },
     video: video("hospital", 38),
     shots: [
       shot("hospital-beds", "A live bed board", "Green is free, red is occupied, yellow is reserved. See every ward without walking to it."),
@@ -94,6 +102,7 @@ export const products: Product[] = [
       { title: "Portal Setup", items: ["Branding", "Modules and access", "Announcements and policies", "Portal audit logs"] },
     ],
     worksWith: "Payroll, statutory dues and staff advances can be posted to Accounts.",
+    price: { perMonth: 1995, includes: "50 employees" },
     video: video("hrms", 48),
     shots: [
       shot("hrms-attendance", "The whole month on one sheet", "Present, absent, half day, leave and weekly off for every employee, in one view you can export to Excel."),
@@ -122,6 +131,7 @@ export const products: Product[] = [
       { title: "Settings", items: ["Staff logins by role", "Factory settings", "Video lessons"] },
     ],
     worksWith: "Sales and purchase entries can be exported for Tally.",
+    price: { perMonth: 6666, includes: "4 users" },
     video: video("factory", 61),
     shots: [
       shot("factory-workorder", "See where every piece is", "Open a work order and see how many pieces are cut, stitched, finished or still waiting, size by size."),
@@ -155,6 +165,7 @@ export const products: Product[] = [
       { title: "Tools & Support", items: ["Support tickets", "Activity logs", "Print formats", "Active sessions"] },
     ],
     worksWith: "Bookings, brokerage and refunds can be posted to Accounts.",
+    price: { perMonth: 1499, includes: "5 users" },
     video: video("crm", 44),
     shots: [
       shot("crm-leads", "All your leads in one list", "See how many leads came from Meta, Google, Housing or your website, who is handling each one, and which have not been contacted yet."),
@@ -184,6 +195,7 @@ export const products: Product[] = [
       { title: "Reports", items: ["Trial balance", "Profit & loss", "Balance sheet"] },
     ],
     worksWith: "Takes entries from Hospital, HRMS and CRM.",
+    price: { perMonth: 1199, includes: "5 users" },
     video: video("accounts", 35),
     shots: [
       shot("accounts-dashboard", "Your money on one screen", "Bank balance, money to receive, money to pay and profit, with a count of the entries each module has sent."),

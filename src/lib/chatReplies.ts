@@ -1,4 +1,4 @@
-import { productHref, products } from "@/lib/products";
+import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 
 export type ChatReply = {
   content: string;
@@ -15,7 +15,7 @@ const productReply = (slug: string, content: string): ChatReply => {
 /** Checked in order: the first pattern that matches the visitor's message wins. */
 const replies: [RegExp, ChatReply][] = [
   [/\b(demo|book|trial|try)\b/, { content: "Happy to show you the software. Send us your name and number and we will arrange a demo.", link: contactLink }],
-  [/\b(pric\w*|costs?|plans?|rates?|fees?)\b/, { content: "Our plans are on the pricing page. For Hospital, HRMS, Factory or Accounts, contact us for a quote.", link: { label: "See pricing", href: "/pricing" } }],
+  [/\b(pric\w*|costs?|plans?|rates?|fees?)\b/, { content: `${products.map((item) => `${item.shortName} ${rupees(item.price.perMonth)}`).join(", ")} per month. Each extra user is ${rupees(extraUserPrice)} per month. GST is extra.`, link: { label: "See pricing", href: "/pricing" } }],
   [/\bvideos?\b/, { content: "Each module has a short video made on the real screens.", link: { label: "Watch the videos", href: "/demo" } }],
   [/hospital|clinic|patient|pharmacy|doctor|\blab\b/, productReply("hospital", "Hospital Management covers appointments, admissions, lab, pharmacy and billing on one patient record.")],
   [/factory|production|manufactur|footwear|garment|furniture|stock|dispatch|wages|job ?work/, productReply("factory", "Factory covers material stock, work orders stage by stage, dispatch with GST bills, job work and wages.")],

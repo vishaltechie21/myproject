@@ -6,7 +6,7 @@ import CtaBand from "@/components/CtaBand";
 import DemoButton from "@/components/DemoButton";
 import ProductVideo from "@/components/ProductVideo";
 import Screen from "@/components/Screen";
-import { productHref, products } from "@/lib/products";
+import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { pageMeta, siteConfig } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -48,6 +48,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">{product.name}</h1>
             <p className="mt-4 text-xl font-medium leading-snug">{product.tagline}</p>
             <p className="mt-4 leading-relaxed text-muted">{product.description}</p>
+            <p className="mt-5">
+              <span className="font-medium">{rupees(product.price.perMonth)} per month</span>{" "}
+              <span className="text-muted">for {product.price.includes}, then {rupees(extraUserPrice)} for each extra {product.slug === "hrms" ? "employee" : "user"}. GST extra.</span>
+            </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <DemoButton interest={product.name} />
               <Link href="/pricing" className="btn-secondary">Pricing</Link>
