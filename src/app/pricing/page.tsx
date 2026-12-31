@@ -1,111 +1,62 @@
-'use client';
+import { Check } from "lucide-react";
+import CtaBand from "@/components/CtaBand";
+import DemoButton from "@/components/DemoButton";
+import PageHeader from "@/components/PageHeader";
+import { products } from "@/lib/products";
+import { pageMeta } from "@/lib/site";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, Zap, Rocket, Building2 } from 'lucide-react';
-import DemoModal from '@/components/DemoModal';
+export const metadata = pageMeta("Pricing", "Real Estate CRM plans from ₹1,499 a month. HRMS, Hospital, Factory and Accounts by quote.", "/pricing");
 
-export default function Pricing() {
-  const [isDemoOpen, setIsDemoOpen] = useState(false);
+const plans = [
+  { name: "Starter", price: "₹1,499", text: "For agents and single-project builders.", features: ["Up to 5 users", "Lead management", "Click-to-call", "WhatsApp"], cta: "Start with Starter" },
+  { name: "Professional", price: "₹4,999", text: "For sales teams with several projects.", features: ["Unlimited users", "Lead scoring", "Call recording and call reports", "Meta Ads leads", "Unit inventory"], cta: "Start with Professional" },
+  { name: "Enterprise", price: "Custom", text: "For large companies with their own needs.", features: ["Multiple projects", "Custom integrations", "Your own branding", "Dedicated relationship manager"], cta: "Ask for a quote" },
+];
 
-  const plans = [
-    {
-      name: "Starter SaaS",
-      price: "₹1,499",
-      desc: "Perfect for independent agents and single project builders.",
-      icon: <Zap className="w-8 h-8" />,
-      features: ["Up to 5 Users", "Basic Lead Management", "Click-to-Call Integration", "WhatsApp Sync"],
-      cta: "Get Started"
-    },
-    {
-      name: "Professional CRM",
-      price: "₹4,999",
-      desc: "The standard for high-performance real estate teams.",
-      icon: <Rocket className="w-8 h-8" />,
-      features: ["Unlimited Users", "Advanced Lead Scoring", "Call Recording & Analytics", "Meta Ads Sync", "Inventory Tracking"],
-      cta: "Elite Choice",
-      popular: true
-    },
-    {
-      name: "Enterprise Hub",
-      price: "Custom",
-      desc: "Custom-built clusters for large enterprises.",
-      icon: <Building2 className="w-8 h-8" />,
-      features: ["Multi-Project Sync", "Custom Integrations", "Dedicated Relationship Manager", "Whitelabel Dashboard", "24/7 Strategic Support"],
-      cta: "Contact Sales"
-    }
-  ];
-
+export default function PricingPage() {
+  const quoted = products.filter((product) => product.slug !== "crm");
   return (
-    <div className="min-h-screen bg-white selection:bg-success/10 selection:text-success">
-      {/* Header */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-16 overflow-hidden border-b border-slate-100 text-center">
-        <div className="absolute top-0 right-1/2 translate-x-1/2 w-[800px] h-[800px] bg-success/5 rounded-full blur-[120px] -z-10" />
-        <div className="max-w-5xl mx-auto px-6 relative z-10">
-          <Link href="/" className="inline-flex items-center gap-2 text-success hover:text-success/80 mb-12 font-black transition-all hover:-translate-x-2 text-[10px] uppercase tracking-[0.3em] group">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO HOME
-          </Link>
-          <div className="flex flex-col items-center gap-6 mb-8">
-            <h1 className="text-4xl md:text-7xl lg:text-9xl font-black text-slate-950 tracking-tighter leading-none italic uppercase">SaaS <span className="text-success underline decoration-4 decoration-success/20 underline-offset-8">Pricing.</span></h1>
-            <p className="text-slate-500 text-lg md:text-2xl max-w-2xl font-medium italic leading-relaxed">
-              Transparent, scalable plans for our Real Estate CRM. For HRMS, Hospital or Accounts, ask us for a quote.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Grid */}
-      <section className="py-24 lg:py-40 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {plans.map((plan, idx) => (
-            <div key={idx} className={`bg-white p-12 rounded-[3.5rem] border flex flex-col items-center text-center transition-all duration-500 group relative ${plan.popular ? 'border-success shadow-2xl scale-105 z-10' : 'border-slate-100 hover:border-success/30 shadow-sm hover:shadow-xl'}`}>
-              {plan.popular && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-success text-white text-[10px] font-black px-8 py-2 rounded-full uppercase tracking-widest shadow-xl">Best ROI</div>
-              )}
-              <div className={`w-20 h-20 rounded-2xl flex items-center justify-center mb-8 transition-all duration-500 border ${plan.popular ? 'bg-success text-white' : 'bg-success/5 text-success border-success/10'}`}>
-                {plan.icon}
-              </div>
-              <h3 className="text-2xl font-black text-slate-950 mb-4 uppercase tracking-tighter italic">{plan.name}</h3>
-              <p className="text-slate-500 text-sm mb-10 font-medium italic leading-relaxed">{plan.desc}</p>
-              <div className="mb-12 flex items-baseline gap-2">
-                <span className="text-6xl font-black text-slate-950 tracking-tighter">{plan.price}</span>
-                {plan.price !== 'Custom' && <span className="text-slate-400 font-bold uppercase tracking-widest text-[10px]">/Month</span>}
-              </div>
-              <ul className="w-full space-y-5 mb-14 text-left bg-slate-50/50 p-10 rounded-[2.5rem] border border-slate-100">
-                {plan.features.map((feature, fIdx) => (
-                  <li key={fIdx} className="flex items-center gap-4 text-slate-600 font-bold text-sm transition-colors group-hover:text-slate-900">
-                    <CheckCircle2 className="w-4 h-4 text-success" /> {feature}
-                  </li>
+    <>
+      <PageHeader title="Pricing" lead="The Real Estate CRM has monthly plans. The other modules are priced by quote, because every hospital, factory and office is a different size." />
+      <section className="wrap py-16 lg:py-20">
+        <h2 className="h-section">Real Estate CRM plans</h2>
+        <div className="mt-10 grid overflow-hidden rounded-xl border border-line md:grid-cols-3 md:divide-x md:divide-line">
+          {plans.map((plan) => (
+            <article key={plan.name} className="flex flex-col border-b border-line p-7 last:border-b-0 md:border-b-0 lg:p-9">
+              <h3 className="text-xl font-semibold">{plan.name}</h3>
+              <p className="mt-1 text-muted">{plan.text}</p>
+              <p className="mt-6 text-4xl font-semibold tracking-tight">
+                {plan.price}
+                {plan.price !== "Custom" && <span className="text-base font-normal tracking-normal text-muted"> per month</span>}
+              </p>
+              <ul className="mb-8 mt-6 space-y-3">
+                {plan.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden /> {feature}</li>
                 ))}
               </ul>
-              <button 
-                onClick={() => setIsDemoOpen(true)}
-                className={`w-full py-6 rounded-2xl font-black text-lg uppercase tracking-widest transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2 ${plan.popular ? 'bg-success text-white hover:bg-success shadow-success/30' : 'bg-slate-950 text-white hover:bg-slate-800'}`}
-              >
-                {plan.cta}
-              </button>
-            </div>
+              <DemoButton className="btn-secondary mt-auto w-full" interest="Real Estate CRM">{plan.cta}</DemoButton>
+            </article>
           ))}
         </div>
       </section>
-
-      {/* CTA Section */}
-      <section className="py-24 px-6 text-center bg-slate-950 rounded-[4rem] mx-6 mb-24 overflow-hidden relative group">
-         <div className="absolute top-0 left-0 w-full h-full bg-success/5 -z-0" />
-         <div className="absolute top-0 right-0 w-96 h-96 bg-success/10 rounded-full blur-3xl -z-10 group-hover:scale-110 transition-transform duration-1000" />
-         <h2 className="text-4xl lg:text-6xl font-black text-white mb-8 italic uppercase tracking-tighter relative z-10">Scale Your Niche Today.</h2>
-         <p className="text-slate-400 mb-12 max-w-xl mx-auto font-medium italic leading-relaxed relative z-10">
-            Request a personalized architectural logic audit for your business.
-         </p>
-         <button 
-           onClick={() => setIsDemoOpen(true)}
-           className="relative z-10 inline-flex py-6 px-14 rounded-2xl font-black text-white border-2 border-success/50 hover:bg-success transition-all uppercase tracking-widest"
-         >
-            Talk to Expert
-         </button>
+      <section className="border-t border-line bg-paper">
+        <div className="wrap py-16 lg:py-20">
+          <h2 className="h-section">Other modules</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">Tell us your number of staff, beds or machines, and we will send a price.</p>
+          <ul className="mt-8 divide-y divide-line border-y border-line">
+            {quoted.map((product) => (
+              <li key={product.slug} className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <span className="flex items-start gap-3">
+                  <product.icon className="mt-1 h-5 w-5 shrink-0 text-brand" aria-hidden />
+                  <span><span className="block text-lg font-medium">{product.name}</span><span className="text-muted">{product.audience}</span></span>
+                </span>
+                <DemoButton className="btn-secondary" interest={product.name}>Ask for a quote</DemoButton>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-
-      <DemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
-    </div>
+      <CtaBand title="Not sure what you need?" text="Tell us about your business on a free call. We will suggest the modules that fit." />
+    </>
   );
 }

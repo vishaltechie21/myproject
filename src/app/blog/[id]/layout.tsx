@@ -1,4 +1,4 @@
-import { blogPosts } from "@/lib/site";
+import { blogPosts, pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 
 type Props = {
@@ -19,29 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: {
-      canonical: `https://vishray.me/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: `${post.title} | Vishray Technologies`,
-      description: post.excerpt,
-      url: `https://vishray.me/blog/${post.slug}`,
-      images: [
-        {
-          url: post.image,
-          alt: post.title
-        },
-      ],
-    },
-    twitter: {
-      title: `${post.title} | Vishray Technologies`,
-      description: post.excerpt,
-      images: [post.image],
-    },
-  };
+  return pageMeta(post.title, post.excerpt, `/blog/${post.slug}`);
 }
 
 export default function BlogPostLayout({
