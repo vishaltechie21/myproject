@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 import { ArrowLeft, Shield } from 'lucide-react';
 import type { Metadata } from "next";
 
@@ -111,7 +112,7 @@ export default function PrivacyPolicy() {
                 <div className="w-2 h-2 bg-emerald-600 rounded-full" /> 04. Data Sovereignty
               </h2>
               <p className="text-slate-600 text-lg leading-relaxed">
-                You maintain total sovereignty over your data logic. To request extraction or deletion of your telemetry from our ecosystem, contact our security architect at <span className="text-emerald-600 font-bold border-b border-emerald-500/30">precision@vishray.io</span>.
+                You maintain total sovereignty over your data logic. To request extraction or deletion of your telemetry from our ecosystem, contact our security architect at <span className="text-emerald-600 font-bold border-b border-emerald-500/30">{siteConfig.contact.email}</span>.
               </p>
             </section>
 

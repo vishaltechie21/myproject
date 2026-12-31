@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 
 export default function Disclaimer() {
@@ -77,7 +78,7 @@ export default function Disclaimer() {
 
             <div className="pt-10 border-t border-slate-200">
               <p className="text-slate-600 text-lg">
-                For legal inquiries regarding these protocols, contact our counsel at <span className="text-emerald-600 font-bold border-b border-emerald-500/30">precision@vishray.io</span>.
+                For legal inquiries regarding these protocols, contact our counsel at <span className="text-emerald-600 font-bold border-b border-emerald-500/30">{siteConfig.contact.email}</span>.
               </p>
             </div>
           </div>

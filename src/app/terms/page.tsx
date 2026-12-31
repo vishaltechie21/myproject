@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site';
 import { ArrowLeft, FileText } from 'lucide-react';
 import type { Metadata } from "next";
 
@@ -126,7 +127,7 @@ export default function TermsConditions() {
 
             <div className="pt-10 border-t border-slate-200">
               <p className="text-slate-600 text-lg">
-                For complete terms and conditions of engagement, contact <span className="text-emerald-600 font-bold border-b border-emerald-500/30">precision@vishray.io</span>.
+                For complete terms and conditions of engagement, contact <span className="text-emerald-600 font-bold border-b border-emerald-500/30">{siteConfig.contact.email}</span>.
               </p>
             </div>
           </div>

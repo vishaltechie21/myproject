@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Vishray Technologies | Building Smart Digital Solutions",
@@ -29,8 +30,9 @@ export default function Home() {
     "url": "https://vishray.me",
     "logo": "https://vishray.me/icon.png",
     "image": "https://vishray.me/og-image.png",
-    "description": "Vishray Technologies builds CRM systems, managed websites, mobile apps, and growth tools for real estate and finance businesses.",
-    "email": "precision@vishray.io",
+    "description": siteConfig.description,
+    "email": siteConfig.contact.email,
+    "telephone": siteConfig.contact.phone,
     "sameAs": [
       "https://github.com/vishaltechie21",
       "https://linkedin.com/in/vishal-thakur-vt"
