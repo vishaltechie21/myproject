@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { productHref, products } from "@/lib/products";
 import { blogPosts, siteConfig } from "@/lib/site";
 
 export const revalidate = 3600;
@@ -9,6 +10,8 @@ const staticRoutes = [
   "/blog",
   "/contact",
   "/pricing",
+  "/products",
+  ...products.map(productHref),
   "/services",
   "/services/crm",
   "/services/mobile",

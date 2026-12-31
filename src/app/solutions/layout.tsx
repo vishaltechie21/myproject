@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Tailored Software Solutions",
-  description: "Enterprise software solutions specifically architected for DSA partners, real estate builders, channel partners, and financial advisors. Scale your business velocity.",
+  description: "Business software for real estate firms, hospitals and clinics, HR teams and accounts departments: CRM, HRMS, Hospital Management and Accounts.",
   alternates: {
     canonical: "https://vishray.me/solutions",
   },
   openGraph: {
     title: "Tailored Software Solutions | Vishray Technologies",
-    description: "Enterprise software solutions specifically architected for DSA partners, real estate builders, channel partners, and financial advisors. Scale your business velocity.",
+    description: "Business software for real estate firms, hospitals and clinics, HR teams and accounts departments: CRM, HRMS, Hospital Management and Accounts.",
     url: "https://vishray.me/solutions",
   },
 };

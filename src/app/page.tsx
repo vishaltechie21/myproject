@@ -4,20 +4,20 @@ import HomeClient from "./HomeClient";
 export const metadata: Metadata = {
   title: "Vishray Technologies | Building Smart Digital Solutions",
   description:
-    "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+    "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
   alternates: {
     canonical: "https://vishray.me",
   },
   openGraph: {
     title: "Vishray Technologies | Building Smart Digital Solutions",
     description:
-      "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+      "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
     url: "https://vishray.me",
   },
   twitter: {
     title: "Vishray Technologies | Building Smart Digital Solutions",
     description:
-      "Vishray Technologies provides high-quality CRM development, web development, mobile app development, and digital transformation services for real estate and finance companies.",
+      "CRM, HRMS & Payroll, Hospital Management and Accounts software from Vishray Technologies, plus website and mobile app development.",
   },
 };
 

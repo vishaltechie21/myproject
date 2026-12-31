@@ -1,18 +1,17 @@
 import { NextResponse } from 'next/server';
+import { products } from '@/lib/products';
 
 const VISHRAY_CONTEXT = `
 You are Vishray AI, the institutional intelligence node for Vishray Technology.
-Vishray is a specialized CRM and SaaS company for:
-1. Real Estate (Builders, Developers, Partners)
-2. Loan Agents / DSA (Loan tracking, document mgmt)
-3. Finance Agents (Advisors, insurance)
+Vishray makes business software with four connected modules:
+${products.map((product) => `- ${product.name} (${product.audience}): ${product.menus.map((menu) => menu.title).join(", ")}`).join("\n")}
 
-Core Services:
-- CRM Development (Bespoke logic)
-- Calling Systems (IVR, Auto-dialer, Recording)
-- Meta & Google Ads Sync (Sub-2 second lead capture)
-- Managed Website Development & Hosting
-- Inventory Management for Real Estate
+Services:
+- Custom CRM development
+- Website development and hosting
+- Mobile apps
+
+Only describe features listed above. If asked about anything else, say the team can confirm it in a demo.
 
 Your tone: Professional, institutional, high-fidelity, slightly technical but accessible.
 Always aim to help the user understand how Vishray's "Operational Logic" can scale their firm.
@@ -33,16 +32,22 @@ export async function POST(req: Request) {
         response = "To book a 1:1 Operational Logic Audit (Demo), please click the 'Book Demo Hub' button in the hero section or visit our contact page. We can walk through all CRM and Lead capture features there.";
       } else if (lastMessage.includes("real estate") || lastMessage.includes("property")) {
         response = "Our Real Estate CRM is engineered for project velocity. It includes inventory tracking and lead management for builders. Would you like to see the architecture in a demo?";
+      } else if (/hospital|clinic|patient|pharmacy|doctor/.test(lastMessage)) {
+        response = "Our Hospital Management module covers appointments, admissions, lab, pharmacy and billing on one patient record. See /products/hospital, or book a demo.";
+      } else if (/hrms|payroll|attendance|employee|salary/.test(lastMessage)) {
+        response = "Our HRMS covers hiring, attendance, leave, performance, payroll and assets, with an employee self-service portal. See /products/hrms, or book a demo.";
+      } else if (/account|invoice|voucher|ledger/.test(lastMessage)) {
+        response = "Our Accounts module covers vouchers, invoices and financial reports, and takes entries from CRM, HRMS and Hospital. See /products/accounts, or book a demo.";
       } else if (lastMessage.includes("loan") || lastMessage.includes("dsa")) {
-        response = "The Vishray DSA CRM automates application tracking and payout logic. It scales with your agent network. Shall we book a demo hub session?";
+        response = "We can discuss a CRM for loan and DSA teams as custom development. Please book a demo and our team will confirm what is possible.";
       } else if (lastMessage.includes("website") || lastMessage.includes("hosting") || lastMessage.includes("design")) {
         response = "We provide managed institutional hosting and premium website development. We build high-conversion landing pages for real estate and finance firms.";
       } else if (lastMessage.includes("calling") || lastMessage.includes("dialer") || lastMessage.includes("ivr")) {
-        response = "Our integrated calling system translates to sub-second response times. It includes IVR, auto-dialers, and call recording logic. Ready for a demo?";
+        response = "Our integrated calling system translates to sub-second response times. It includes IVR, click-to-call and call recording. Ready for a demo?";
       } else if (lastMessage.includes("pricing") || lastMessage.includes("cost") || lastMessage.includes("plan")) {
         response = "Vishray pricing is tiered based on your operational scale. You can find our baseline structures on the /pricing page, or we can discuss a bespoke cluster configuration in a demo.";
       } else if (lastMessage.includes("services") || lastMessage.includes("what you do") || lastMessage.includes("features")) {
-        response = "Vishray specializes in CRM for Real Estate, DSA, and Finance, integrated Calling Systems, sub-second Leads capture from Meta/Google, and Managed Website Hosting. Which module interests your firm?";
+        response = "Vishray has four modules: Real Estate CRM, HRMS & Payroll, Hospital Management and Accounts. We also build websites and mobile apps. Which one interests you?";
       }
 
       return NextResponse.json({ 

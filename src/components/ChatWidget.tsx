@@ -7,7 +7,7 @@ import { MessageSquare, X, Send, Zap, Bot, User, ArrowRight, ShieldCheck, Globe 
 const ChatWidget = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { role: 'assistant', content: 'Welcome to Vishray Hub. I am your operational intelligence node. How can I assist with your Real Estate or Finance firm today?' }
+        { role: 'assistant', content: 'Welcome to Vishray Hub. I am your operational intelligence node. Ask me about our CRM, HRMS, Hospital or Accounts modules.' }
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);

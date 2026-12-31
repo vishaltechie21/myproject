@@ -101,8 +101,9 @@ const RotatingBlackText = () => {
 const RotatingGreenText = () => {
   const texts = [
     "CRM for Real Estate",
-    "CRM for Loan Agents",
-    "CRM for Finance Agents",
+    "HRMS & Payroll",
+    "Hospital Management",
+    "Accounts & Billing",
     "Websites & Mobile Apps"
   ];
   const [index, setIndex] = useState(0);
@@ -219,7 +220,7 @@ export default function Hero() {
                 transition={{ delay: 0.8, duration: 1 }}
                 className="text-slate-500 text-base md:text-lg font-medium italic leading-relaxed mb-10 max-w-xl"
               >
-                Specialized CRM and Managed Hosting for the high-frequency operational logic of Real Estate & Finance firms. Scaling projects with precision.
+                CRM, HRMS, Hospital Management and Accounts in one connected system. Start with one module and add the rest as you grow.
               </motion.p>
 
               <motion.div 

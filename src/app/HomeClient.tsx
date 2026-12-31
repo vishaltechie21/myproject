@@ -6,62 +6,26 @@ import Hero from '@/components/Hero';
 import ChatWidget from '@/components/ChatWidget';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import DemoModal from '@/components/DemoModal';
-
-const ecosystemFeatures = [
-  {
-    title: "CRM FEATURES",
-    icon: "📊",
-    features: [
-      "LEAD MANAGEMENT",
-      "PIPELINE TRACKING",
-      "FOLLOW-UPS & REMINDERS",
-      "TEAM MANAGEMENT",
-    ],
-  },
-  {
-    title: "CALLING SYSTEM",
-    icon: "📞",
-    features: [
-      "AUTO DIALER",
-      "CALL RECORDING",
-      "CALL ANALYTICS",
-      "IVR INTEGRATION",
-    ],
-  },
-  {
-    title: "MARKETING SYNC",
-    icon: "📈",
-    features: [
-      "META ADS INTEGRATION",
-      "GOOGLE ADS INTEGRATION",
-      "LEAD CAPTURE AUTOMATION",
-      "CAMPAIGN ANALYTICS",
-    ],
-  },
-  {
-    title: "INVENTORY MGMT",
-    icon: "📋",
-    features: [
-      "PROPERTY LISTINGS",
-      "AVAILABILITY TRACKING",
-      "PROJECT MANAGEMENT",
-      "FLOOR PLANS SYNC",
-    ],
-  },
-];
+import { productHref, products } from '@/lib/products';
 
 const portalTypes = [
   {
-    title: "REAL ESTATE CRM",
-    description: "Architected for Builders, Developers, and Channel Partners to manage projects and sales velocity.",
+    title: "REAL ESTATE",
+    description: "Builders, developers and channel partners: leads, deals, unit inventory, RERA escrow and brokerage.",
+    icon: "🏢",
+    href: "/products/crm",
   },
   {
-    title: "LOAN / DSA CRM",
-    description: "Perfect for DSA partners to track loan applications, documents, and payout status with ease.",
+    title: "HOSPITALS & CLINICS",
+    description: "OPD, admissions, lab, pharmacy and billing, all on one patient record.",
+    icon: "🏥",
+    href: "/products/hospital",
   },
   {
-    title: "FINANCE CRM",
-    description: "Specialized for Financial Advisors and Insurance agents to manage client portfolios and renewals.",
+    title: "HR & PAYROLL TEAMS",
+    description: "Hiring, attendance, leave, payroll and assets, with a self-service portal for employees.",
+    icon: "👥",
+    href: "/products/hrms",
   },
 ];
 
@@ -72,7 +36,7 @@ const advantages = [
   },
   {
     title: "NICHE LOGIC",
-    description: "Built specifically for Real Estate & Finance project velocity.",
+    description: "Built for real estate, hospitals, HR and accounts teams.",
   },
   {
     title: "SUB-SECOND UX",
@@ -95,25 +59,25 @@ export default function HomeClient() {
       <section className="border-b border-slate-100 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 mb-6">Institutional Pillars</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 mb-6">Our Modules</p>
             <h2 className="text-4xl md:text-5xl font-black italic tracking-tighter text-slate-950 mb-4">
-              UNIFIED <span className="text-emerald-600">LOGIC</span> ECOSYSTEM.
+              ONE SYSTEM, <span className="text-emerald-600">FOUR</span> MODULES.
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {ecosystemFeatures.map((feature) => (
-              <div key={feature.title} className="p-8 bg-white border border-slate-100 rounded-[2rem] hover:shadow-lg transition-all">
-                <div className="text-5xl mb-6">{feature.icon}</div>
-                <h3 className="text-2xl font-black italic text-slate-950 mb-8 tracking-tighter uppercase">{feature.title}</h3>
+            {products.map((product) => (
+              <Link key={product.slug} href={productHref(product)} className="block p-8 bg-white border border-slate-100 rounded-[2rem] hover:shadow-lg hover:border-success/30 transition-all">
+                <product.icon className="w-12 h-12 mb-6 text-emerald-600" />
+                <h3 className="text-2xl font-black italic text-slate-950 mb-8 tracking-tighter uppercase">{product.name}</h3>
                 <ul className="space-y-3">
-                  {feature.features.map((item) => (
+                  {product.highlights.map((item) => (
                     <li key={item} className="flex items-center gap-2 text-sm text-slate-600 font-medium">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                      <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-600"></span>
                       {item}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -123,19 +87,19 @@ export default function HomeClient() {
       <section className="bg-slate-50 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center mb-16">
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 mb-6">Precision Verticals</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-600 mb-6">Who It Is For</p>
             <h2 className="text-4xl md:text-5xl font-black italic tracking-tighter text-slate-950">
-              INSTITUTIONAL <span className="text-emerald-600">GRADE</span> PORTALS.
+              BUILT FOR <span className="text-emerald-600">YOUR</span> INDUSTRY.
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {portalTypes.map((portal) => (
               <div key={portal.title} className="bg-white p-10 rounded-[2rem] border border-slate-100 hover:shadow-xl transition-all group">
-                <div className="text-6xl mb-8 opacity-50">🏢</div>
+                <div className="text-6xl mb-8 opacity-50">{portal.icon}</div>
                 <h3 className="text-2xl font-black italic text-slate-950 mb-4 tracking-tighter uppercase">{portal.title}</h3>
                 <p className="text-slate-600 font-medium italic leading-relaxed mb-6">{portal.description}</p>
-                <Link href="/contact" className="inline-flex items-center gap-2 text-emerald-600 font-black text-[10px] uppercase tracking-widest hover:gap-3 transition-all">
-                  REVIEW ARCHITECTURE →
+                <Link href={portal.href} className="inline-flex items-center gap-2 text-emerald-600 font-black text-[10px] uppercase tracking-widest hover:gap-3 transition-all">
+                  SEE FEATURES →
                 </Link>
               </div>
             ))}
@@ -171,7 +135,7 @@ export default function HomeClient() {
                 बुक करें उप्ना <span className="text-emerald-600">फ्री</span> डेमा.
               </h2>
               <p className="text-slate-600 text-base font-medium italic leading-relaxed mb-8 max-w-lg">
-                Deploy vishray logic today. Join 1.2k+ firms scaling their DSA and Real Estate assets with institutional velocity.
+                Deploy vishray logic today. Join 1.2k+ firms scaling their Real Estate assets with institutional velocity.
               </p>
               <div className="flex items-center gap-4">
                 <button onClick={() => setIsDemoOpen(true)} className="px-8 py-4 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:scale-105 transition-all shadow-lg shadow-success/20">
@@ -202,6 +166,8 @@ export default function HomeClient() {
                   <select className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-600 focus:outline-none font-medium">
                     <option>Business Type</option>
                     <option>Real Estate</option>
+                    <option>Hospital / Clinic</option>
+                    <option>HR &amp; Payroll</option>
                     <option>Loan Agent</option>
                     <option>Finance</option>
                   </select>

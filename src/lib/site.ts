@@ -17,7 +17,7 @@ export const siteConfig = {
   name: "Vishray Technologies",
   url: "https://vishray.me",
   description:
-    "Vishray Technologies builds CRM systems, managed websites, mobile apps, and growth tools for real estate and finance businesses.",
+    "Vishray Technologies makes CRM, HRMS, Hospital Management and Accounts software, and builds websites and mobile apps.",
 };
 
 export const blogPosts: BlogPost[] = [

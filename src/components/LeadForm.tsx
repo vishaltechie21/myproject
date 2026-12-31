@@ -72,6 +72,9 @@ const LeadForm = () => {
             onChange={(e) => setFormData({ ...formData, businessType: e.target.value })}
           >
             <option>Real Estate</option>
+            <option>Hospital / Clinic</option>
+            <option>HR &amp; Payroll</option>
+            <option>Accounts</option>
             <option>Loan Agent / DSA</option>
             <option>Finance Sector</option>
             <option>Tech Advisor</option>
