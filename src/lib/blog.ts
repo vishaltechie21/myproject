@@ -77,14 +77,14 @@ export const blogPosts: BlogPost[] = [
         title: "Where a CRM helps",
         text: [
           "You can do all of this on paper with ten leads a week. With a hundred, things slip. A CRM brings leads from ads, portals and your website into one list, gives each one to an agent by rule, and keeps the calls and WhatsApp messages next to the name.",
-          "In the Vishray Real Estate CRM, the lead list shows the source, the agent and the leads nobody has contacted. Open tasks and missed calls are on the first screen.",
+          "In the Vishray CRM, the lead list shows the source, the agent and the leads nobody has contacted. Open tasks and missed calls are on the first screen.",
         ],
       },
     ],
     date: "2026-03-01",
     updatedAt: "2026-12-31",
     image: { src: "/screens/crm-leads.webp", alt: "CRM lead list with leads from Meta, Google, Housing and the website, and the agent for each one" },
-    related: [{ label: "See the Real Estate CRM", href: "/products/crm" }, { label: "Prices", href: "/pricing" }],
+    related: [{ label: "See the CRM for real estate", href: "/products/crm" }, { label: "Prices", href: "/pricing" }],
   },
   {
     slug: "website-speed-that-converts",

@@ -6,13 +6,14 @@ import { productHref, products } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
 import { solutionHref, solutions } from "@/lib/solutions";
 
-export const metadata = pageMeta("ERP for Hospitals, Factories and Builders", "Which Vishray ERP modules suit hospitals, offices, factories and builders, with pages for footwear, garment and furniture units, RERA escrow and wages.", "/solutions");
+export const metadata = pageMeta("ERP for Hospitals, Factories and Builders", "Which Vishray ERP modules suit hospitals, offices, factories and builders, with pages for footwear, garments, furniture, loan agencies and insurance.", "/solutions");
 
 const businesses = [
   { title: "Hospitals and clinics", text: "One patient record from the front desk to the final bill: appointments, OPD queue, beds, lab, pharmacy and dues.", modules: ["hospital", "accounts", "hrms"], screen: "hospital-dashboard" },
   { title: "Offices with a growing team", text: "Attendance, leave, salary, payslips and company assets, with a login for every employee. Add Accounts for vouchers, invoices and the final reports.", modules: ["hrms", "accounts"], screen: "hrms-attendance" },
   { title: "Factories", text: "For footwear, garments, furniture and electronics. Know your material stock, see each work order stage by stage, bill with GST at dispatch, and pay wages from the work done.", modules: ["factory", "hrms"], screen: "factory-dashboard" },
   { title: "Builders and property dealers", text: "Collect leads from ads and portals, follow up by call and WhatsApp, and see which unit is free in every tower. Post bookings and brokerage to Accounts, with the RERA 70/30 escrow shown separately.", modules: ["crm", "accounts", "hrms"], screen: "crm-units" },
+  { title: "Loan agencies and insurance companies", text: "Keep every enquiry in one list, share leads between agents, and follow up by call, WhatsApp and dated tasks. The manager sees who has not been called yet.", modules: ["crm", "hrms", "accounts"], screen: "crm-leads" },
 ];
 
 export default function SolutionsPage() {

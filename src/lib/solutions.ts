@@ -345,6 +345,109 @@ export const solutions: Solution[] = [
       { question: "What does it cost?", answer: `The Factory module is ${priceOf("factory")}` },
     ],
   },
+  {
+    slug: "loan-agency-crm",
+    name: "Loan agencies and DSAs",
+    modules: ["crm", "hrms", "accounts"],
+    seo: {
+      title: "CRM Software for Loan Agencies and DSAs",
+      heading: "CRM software for loan agencies and DSAs",
+      description: "Keep every loan enquiry in one list, share leads between agents, call and WhatsApp from the same screen, and see who was not called. From ₹1,499 per month.",
+    },
+    lead: "Vishray CRM keeps all your loan enquiries in one list, gives each one to an agent, and shows which people have not been called yet. Calls, WhatsApp messages and follow-up tasks stay with the customer's record.",
+    cover: { name: "crm-leads", alt: "CRM lead list with the source, status and agent of each enquiry", caption: "The lead list, shown with a builder's sample data. Yours shows loan enquiries." },
+    sections: [
+      {
+        title: "Every enquiry in one list",
+        text: ["Enquiries come from many places. In the CRM, they all reach the same list, with the source written beside each one."],
+        list: [
+          "Meta Ads, Google Ads and the form on your website",
+          "An Excel or CSV file, checked for phone numbers you already have",
+          "Walk-in and phone enquiries, added by hand",
+          "City, date of birth, a second number and a description for each person. Write the loan type and amount in the description.",
+        ],
+      },
+      {
+        title: "Each lead goes to one agent",
+        text: ["Set a rule once and new leads are shared out by it: in turn, to the agent with the fewest open leads, or by location. The manager sees the whole list and who is handling each lead."],
+        shot: { name: "crm-dashboard", alt: "CRM dashboard with new leads, deals, open tasks and missed calls", caption: "New leads, open tasks and missed calls on the first screen." },
+      },
+      {
+        title: "Call and WhatsApp from the same place",
+        text: [
+          "Click a number to call it, once your calling company's account is connected. Incoming, outgoing and missed calls are kept in one log with the agent and the length of the call.",
+          "WhatsApp messages open beside the lead. If an agent leaves, the conversation stays with the company.",
+        ],
+        shot: { name: "crm-whatsapp", alt: "WhatsApp conversation with a customer inside the CRM", caption: "A customer's messages, read and answered inside the CRM." },
+      },
+      {
+        title: "Follow-ups that are not forgotten",
+        text: ["After each call, make the next task: a call, a meeting or an email, with a date and time. Open tasks and late tasks are on the first screen, so a customer who said \"call me after salary day\" is called on that day."],
+      },
+      {
+        title: "What it does not do",
+        text: [
+          "This is a CRM for finding and following up customers. It does not calculate EMI, check credit scores, send files to a bank or manage a loan after it is given.",
+          "The deal stages are Qualified, Site Visit, Quotation, Negotiation, Won and Lost. They were first made for property sales, so we will show you on the demo how they fit your work.",
+        ],
+        link: { label: "Need it changed for your process?", href: "/services/crm" },
+      },
+    ],
+    faqs: [
+      { question: "Can a small loan agency use it?", answer: "Yes. The Starter plan has lead management, click-to-call and WhatsApp for 5 users. Meta Ads leads and call recording are in the Professional plan." },
+      { question: "Can I upload the list I keep in Excel?", answer: "Yes. Import it as an Excel or CSV file. The CRM checks for phone numbers that are already in your list." },
+      { question: "Can agents outside my office use it?", answer: "Yes. You can add independent agents and channel partners, each with their own login, and choose what they can see." },
+      { question: "What does it cost?", answer: `The CRM starts at ${priceOf("crm")}` },
+    ],
+  },
+  {
+    slug: "insurance-crm",
+    name: "Insurance companies and agencies",
+    modules: ["crm", "hrms", "accounts"],
+    seo: {
+      title: "Insurance CRM Software for Agencies",
+      heading: "Insurance CRM software for companies and agencies",
+      description: "A CRM for insurance sales teams: collect leads from ads and your website, share them between advisors, and follow up by call, WhatsApp and dated tasks.",
+    },
+    lead: "Vishray CRM helps an insurance sales team answer every enquiry. New leads are shared between advisors, each call and WhatsApp message is kept with the customer, and the manager can see what is still waiting.",
+    cover: { name: "crm-calls", alt: "Call history with incoming, outgoing and missed calls and the agent for each", caption: "Every call in one log, with the agent and the length. The names are sample data." },
+    sections: [
+      {
+        title: "From an ad to an advisor in one step",
+        text: ["A person fills in the form on your website or your Meta ad. The lead comes into the CRM and a rule gives it to an advisor: in turn, to the one with the fewest open leads, or by location."],
+        list: ["Source of every lead, so you know which ad works", "Status: not contacted, attempted, contacted, qualified", "Date of birth, city and a second number on the customer's record", "Notes for the type of cover and the family's needs"],
+        shot: { name: "crm-leads", alt: "Lead list with source totals and the status of each lead", caption: "Totals for each source above the list. The sample data is from a builder." },
+      },
+      {
+        title: "Talk to customers on WhatsApp",
+        text: ["Save message templates, answer customers inside the CRM, and build simple message flows with buttons. The old messages stay with the customer, so they do not have to explain everything again to a new advisor."],
+        shot: { name: "crm-whatsapp", alt: "WhatsApp messages between a customer and a sales team in the CRM", caption: "Customer messages stay with the company." },
+      },
+      {
+        title: "Put a date on the next call",
+        text: ["Make a call, meeting or email task for any customer, with a date and time. To talk to someone again before their policy ends, make the task for that week. It will be in the advisor's open tasks."],
+      },
+      {
+        title: "See how each advisor is doing",
+        text: ["The performance report shows the tasks of each person: how many they got, how many are done and how many are open. The call log shows who called whom. Missed calls have their own list, so someone can call back the same day."],
+        shot: { name: "crm-dashboard", alt: "CRM dashboard with leads, deals won and lost, tasks and missed calls", caption: "The manager's first screen." },
+      },
+      {
+        title: "What it does not do",
+        text: [
+          "It is a sales CRM, not a policy system. It does not issue policies, calculate premiums, handle claims or remind you of renewals by itself. You make the task for a renewal call.",
+          "The deal stages are Qualified, Site Visit, Quotation, Negotiation, Won and Lost. They were first made for property sales, so we will show you on the demo how they fit your work.",
+        ],
+        link: { label: "Need it changed for your process?", href: "/services/crm" },
+      },
+    ],
+    faqs: [
+      { question: "Is it for companies or for agents?", answer: "Both. A small agency can start with 5 users. A larger company can take the Professional plan, which has unlimited users." },
+      { question: "Can advisors work from a phone?", answer: "Yes. The CRM opens in a web browser on a phone or a computer." },
+      { question: "Can I record calls?", answer: "Call recording is in the Professional plan. You also need an account with a calling company that is connected to the CRM." },
+      { question: "What does it cost?", answer: `The CRM starts at ${priceOf("crm")}` },
+    ],
+  },
 ];
 
 export const solutionHref = (solution: Solution) => `/solutions/${solution.slug}`;

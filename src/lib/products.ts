@@ -1,4 +1,4 @@
-import { BedDouble, Building2, Calculator, Factory, Users, type LucideIcon } from "lucide-react";
+import { BedDouble, Calculator, Factory, Handshake, Users, type LucideIcon } from "lucide-react";
 import type { ContentSection } from "./content";
 
 export type ProductMenu = {
@@ -45,8 +45,8 @@ export const rupees = (amount: number) => `₹${amount.toLocaleString("en-IN")}`
 
 /** The CRM is sold in plans. The pricing page and the CRM page both read this. */
 export const crmPlans = [
-  { name: "Starter", price: rupees(1499), text: "For agents and single-project builders.", features: ["5 users included", "Lead management", "Click-to-call", "WhatsApp", `${rupees(extraUserPrice)} per month for each extra user`], cta: "Start with Starter" },
-  { name: "Professional", price: rupees(4999), text: "For sales teams with several projects.", features: ["Unlimited users", "Lead scoring", "Call recording and call reports", "Meta Ads leads", "Unit inventory"], cta: "Start with Professional" },
+  { name: "Starter", price: rupees(1499), text: "For small teams that work from a lead list.", features: ["5 users included", "Lead management", "Click-to-call", "WhatsApp", `${rupees(extraUserPrice)} per month for each extra user`], cta: "Start with Starter" },
+  { name: "Professional", price: rupees(4999), text: "For larger sales teams that run ads.", features: ["Unlimited users", "Lead scoring", "Call recording and call reports", "Meta Ads leads", "Unit inventory for builders"], cta: "Start with Professional" },
   { name: "Enterprise", price: "Custom", text: "For large companies with their own needs.", features: ["Multiple projects", "Custom integrations", "Your own branding", "Dedicated relationship manager"], cta: "Ask for a quote" },
 ];
 
@@ -237,18 +237,18 @@ export const products: Product[] = [
   {
     slug: "crm",
     seo: {
-      title: "Real Estate CRM Software for Builders",
-      heading: "Real Estate CRM Software",
-      description: "Collect leads from 99acres, Housing.com, Meta and Google Ads, follow up on WhatsApp, and track every deal to the booked unit. Plans from ₹1,499 per month.",
+      title: "Real Estate, Loan & Insurance CRM Software",
+      heading: "CRM software for real estate, loan and insurance teams",
+      description: "Collect leads from ads, portals and your website, and follow up by call and WhatsApp. For builders, loan agencies and insurance teams, from ₹1,499 per month.",
     },
-    name: "Real Estate CRM",
+    name: "CRM",
     shortName: "CRM",
-    audience: "Builders, developers and channel partners",
-    tagline: "Leads, calls, deals and unit inventory in one place.",
+    audience: "Builders, loan agencies, insurance companies and other sales teams",
+    tagline: "Leads, calls and WhatsApp in one place, for builders, loan agencies and insurance teams.",
     description:
-      "Capture leads from ads, portals and your website, assign them to the right agent, follow up by call or WhatsApp, and track every deal through to the booked unit.",
-    icon: Building2,
-    highlights: ["Lead capture and assignment", "Deal pipeline", "Calls and WhatsApp", "Project and unit inventory"],
+      "Bring in leads from ads, your website or an Excel file, give each one to an agent, and follow up by call or WhatsApp. Builders can also track every unit in every tower.",
+    icon: Handshake,
+    highlights: ["Lead capture and assignment", "Deal pipeline", "Calls and WhatsApp", "Unit inventory for builders"],
     menus: [
       { title: "Leads", items: ["View leads", "Create lead", "Import leads", "Lead assignment rules"] },
       { title: "Deals", items: ["Deal pipeline", "Won deals", "Lost deals", "Reopen requests", "Unit release requests"] },
@@ -265,7 +265,17 @@ export const products: Product[] = [
     price: { perMonth: 1499, includes: "5 users" },
     topics: [
       {
-        title: "Unit inventory, tower by tower",
+        title: "Who uses it",
+        text: ["The lead list, calls, WhatsApp, tasks and reports work the same way for any team that sells by talking to people."],
+        list: [
+          "Builders, developers and property dealers, who also get the unit inventory",
+          "Loan agencies and DSAs that follow up on loan enquiries",
+          "Insurance companies, brokers and agencies with a team of advisors",
+          "Other businesses that get enquiries and call them back",
+        ],
+      },
+      {
+        title: "For builders: unit inventory, tower by tower",
         text: [
           "Add a project with its towers and units. Each tower opens as a coloured chart: available, booked, on hold or registered. The totals beside it show how many of each are left.",
           "Everyone sees the same chart, so two agents do not promise the same flat. When a deal is lost, the agent can ask for the unit to be released.",
@@ -283,10 +293,10 @@ export const products: Product[] = [
         link: { label: "Compare the plans", href: "/pricing#crm" },
       },
     ],
-    video: video("crm", 44, "CRM lead list with the source, status and agent of each lead"),
+    video: video("crm", 46, "CRM lead list with the source, status and agent of each lead"),
     shots: [
-      shot("crm-leads", "All your leads in one list", "See how many leads came from Meta, Google, Housing or your website, who is handling each one, and which have not been contacted yet."),
-      shot("crm-units", "Every unit, by colour", "Open a tower and see which units are available, booked, on hold or registered. Your sales team stops asking the office."),
+      shot("crm-leads", "All your leads in one list", "See how many leads came from Meta, Google, your website or a property portal, who is handling each one, and which have not been contacted yet."),
+      shot("crm-units", "For builders: every unit, by colour", "Open a tower and see which units are available, booked, on hold or registered. Your sales team stops asking the office."),
       shot("crm-whatsapp", "WhatsApp inside the CRM", "Read and answer customer messages next to the lead, so the whole conversation stays with the company."),
       shot("crm-deals", "Deals by stage", "Follow each deal from qualified to site visit, quotation, negotiation and booking."),
       shot("crm-calls", "Call history", "Incoming, outgoing and missed calls in one log, with the agent and the call length."),

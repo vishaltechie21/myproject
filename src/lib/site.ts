@@ -6,7 +6,7 @@ export const siteConfig = {
   /** The address Vercel serves. vishray.me redirects here, so canonical links and the sitemap must use www. */
   url: "https://www.vishray.me",
   description:
-    "Vishray ERP is business software with five modules: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Vishray Technologies also builds websites and mobile apps.",
+    "Vishray ERP is business software with five modules: Hospital, HRMS & Payroll, Factory, CRM and Accounts. Vishray Technologies also builds websites and mobile apps.",
   contact: {
     email: "vishraytechnology@gmail.com",
     phone: "+91 97609 10521",

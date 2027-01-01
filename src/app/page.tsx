@@ -11,7 +11,7 @@ import { extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { overviewVideo, pageMeta, siteConfig } from "@/lib/site";
 
 const title = "ERP Software for Hospitals, Factories & Builders | Vishray";
-const description = "ERP software for Indian businesses: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Take one module or all five. From ₹1,199 per month.";
+const description = "ERP software for Indian businesses: Hospital, HRMS & Payroll, Factory, CRM and Accounts. Take one module or all five. From ₹1,199 per month.";
 export const metadata = { ...pageMeta(title, description, ""), title: { absolute: title } };
 
 const postings = [
@@ -30,6 +30,7 @@ const faqs: FaqItem[] = [
   { question: "Can I take only one module?", answer: "Yes. Each module works on its own. If you add Accounts later, it can take entries from Hospital, HRMS and CRM." },
   { question: "Do I have to install anything?", answer: "No. Vishray ERP opens in a web browser, on a computer or a phone." },
   { question: "Can I control what each person sees?", answer: "Yes. Every staff member has a login, and you choose which screens and actions that person gets." },
+  { question: "Is the CRM only for real estate?", answer: <>No. Loan agencies, insurance companies and other teams that call their leads can use it too. The unit inventory is for builders. See the pages for <Link href="/solutions/loan-agency-crm" className="link">loan agencies</Link> and <Link href="/solutions/insurance-crm" className="link">insurance</Link>.</> },
   { question: "Can I bring in the lists I already have?", answer: "Leads can be imported into the CRM, and factory materials can be imported from Excel. Ask us about other lists on the demo call." },
   { question: "What does it cost?", answer: <>Every module has a monthly price. {products.map((product) => `${product.shortName} is ${rupees(product.price.perMonth)}`).join(", ")}. Each extra user is {rupees(extraUserPrice)} per month. GST is extra. <Link href="/pricing" className="link">See pricing</Link></> },
 ];

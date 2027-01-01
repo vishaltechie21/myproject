@@ -6,7 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import { crmPlans, extraUserPrice, productHref, products, rupees } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ERP Software Price in India, per Month", "Hospital ₹3,999, HRMS ₹1,995, Factory ₹6,666, Real Estate CRM from ₹1,499 and Accounts ₹1,199 per month. Extra users ₹45 each. GST extra.", "/pricing");
+export const metadata = pageMeta("ERP Software Price in India, per Month", "Hospital ₹3,999, HRMS ₹1,995, Factory ₹6,666, CRM from ₹1,499 and Accounts ₹1,199 per month. Extra users ₹45 each. GST extra.", "/pricing");
 
 const mainModules = products.filter((product) => ["hospital", "hrms", "factory"].includes(product.slug));
 
@@ -58,7 +58,8 @@ export default function PricingPage() {
 
       <section id="crm" className="border-t border-line bg-paper">
         <div className="wrap py-16 lg:py-20">
-          <h2 className="h-section">Real Estate CRM</h2>
+          <h2 className="h-section">CRM</h2>
+          <p className="lead mt-4 max-w-2xl">For builders, loan agencies, insurance companies and other sales teams.</p>
           <div className={cardGrid}>
             {crmPlans.map((plan) => (
               <article key={plan.name} className={card}>
@@ -66,7 +67,7 @@ export default function PricingPage() {
                 <p className="mt-1 text-muted">{plan.text}</p>
                 <Price amount={plan.price} />
                 <Features items={plan.features} />
-                <DemoButton className="btn-secondary mt-auto w-full" interest="Real Estate CRM">{plan.cta}</DemoButton>
+                <DemoButton className="btn-secondary mt-auto w-full" interest="CRM">{plan.cta}</DemoButton>
               </article>
             ))}
           </div>

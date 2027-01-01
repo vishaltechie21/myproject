@@ -7,7 +7,7 @@ import Screen from "@/components/Screen";
 import { productHref, products } from "@/lib/products";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("ERP Software Modules", "See all five Vishray ERP modules: Hospital, HRMS & Payroll, Factory, Real Estate CRM and Accounts. Each one works on its own or with the others.", "/products");
+export const metadata = pageMeta("ERP Software Modules", "See all five Vishray ERP modules: Hospital, HRMS & Payroll, Factory, CRM and Accounts. Each one works on its own or with the others.", "/products");
 
 export default function ProductsPage() {
   return (

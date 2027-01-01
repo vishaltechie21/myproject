@@ -79,7 +79,7 @@ export const services: Service[] = [
     name: "Custom CRM",
     icon: Database,
     tagline: "A CRM shaped around the way your team already works.",
-    description: "If our ready-made Real Estate CRM is close but not exact, we can build or adapt one for your process.",
+    description: "If our ready-made CRM is close but not exact, we can build or adapt one for your process.",
     included: [
       { title: "Your own stages", text: "Lead and deal stages with the names and order your team uses." },
       { title: "Your own reports", text: "Dashboards that show the numbers you check every day." },

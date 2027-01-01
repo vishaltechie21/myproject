@@ -9,6 +9,7 @@ export const metadata = pageMeta("Help and Common Questions", "Answers to common
 
 const faqs: FaqItem[] = [
   { question: "Where do my staff learn the software?", answer: "HRMS, Hospital and Factory have video lessons inside the software, made on the real screens. For the other modules, ask us to show your team." },
+  { question: "Is the CRM only for real estate?", answer: "No. It also suits loan agencies, insurance companies and other sales teams. Unit inventory and property portals are the parts made for real estate." },
   { question: "Can I import my existing leads?", answer: "Yes. Leads can be imported in bulk from an Excel or CSV file." },
   { question: "Can I make calls from the CRM?", answer: "Yes. The CRM connects to calling platforms for click-to-call, IVR and call recording. You need an account with the calling company." },
   { question: "Where do leads come from?", answer: "From Meta Ads, Google Ads, Housing.com, 99acres and the form on your website. You can also add them by hand." },
